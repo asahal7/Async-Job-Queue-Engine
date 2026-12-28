@@ -22,7 +22,7 @@ public class JobListener {
     @RabbitListener(queues = RabbitConfig.JOB_QUEUE)
     public void handleMessage(@Payload JobMessage message,
                               @Header(name = AmqpHeaders.REDELIVERED, defaultValue = "false") boolean redelivered) {
-        System.out.println("Worker received job: " + message.getJobId() + (redelivered ? " (redelivered)" : ""));
+        System.out.println("Worker received job: " + message.jobId() + (redelivered ? " (redelivered)" : ""));
         jobProcessingService.process(message, redelivered);
     }
 }

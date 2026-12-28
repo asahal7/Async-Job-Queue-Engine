@@ -7,18 +7,16 @@ import java.util.HexFormat;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.abdimaalik.api.config.RabbitConfig;
 import com.abdimaalik.api.domain.Job;
 import com.abdimaalik.api.dto.SubmitJobRequest;
 import com.abdimaalik.api.exception.IdempotencyKeyReusedException;
 import com.abdimaalik.api.exception.JobNotFoundException;
-import com.abdimaalik.api.messaging.JobMessage;
+import com.abdimaalik.api.outbox.OutboxRepository;
 import com.abdimaalik.api.repository.JobRepository;
 
 @Service
@@ -29,13 +27,13 @@ public class JobService {
     }
 
     private final JobRepository jobRepository;
-    private final RabbitTemplate rabbitTemplate;
+    private final OutboxRepository outbox;
     private final TransactionTemplate tx;
 
-    public JobService(JobRepository jobRepository, RabbitTemplate rabbitTemplate,
+    public JobService(JobRepository jobRepository, OutboxRepository outbox,
                       PlatformTransactionManager transactionManager) {
         this.jobRepository = jobRepository;
-        this.rabbitTemplate = rabbitTemplate;
+        this.outbox = outbox;
         this.tx = new TransactionTemplate(transactionManager);
     }
 
@@ -58,8 +56,13 @@ public class JobService {
 
         Job job;
         try {
-            job = tx.execute(status -> jobRepository.saveAndFlush(
-                    Job.newPending(request.type(), request.text(), idempotencyKey, hash)));
+            // Job and outbox row commit together: a saved job always has a message waiting to be sent.
+            job = tx.execute(status -> {
+                Job saved = jobRepository.saveAndFlush(
+                        Job.newPending(request.type(), request.text(), idempotencyKey, hash));
+                outbox.add(saved.getId());
+                return saved;
+            });
         } catch (DataIntegrityViolationException e) {
             if (idempotencyKey == null) {
                 throw e;
@@ -68,8 +71,6 @@ public class JobService {
             return replay(winner, hash);
         }
 
-        rabbitTemplate.convertAndSend(RabbitConfig.JOB_QUEUE,
-                new JobMessage(job.getId(), job.getType().name(), job.getInputText()));
         return new SubmitResult(job, false);
     }
 

@@ -8,6 +8,12 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
+    connection-timeout: 5s
+    # The outbox marks a message as sent only after a broker confirm, and treats unroutable messages as failures.
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/async_job_queue}
@@ -27,6 +33,9 @@ spring:
   jackson:
     deserialization:
       fail-on-numbers-for-enums: true
+
+outbox:
+  poll-interval-ms: 200
 
 server:
   port: 8080

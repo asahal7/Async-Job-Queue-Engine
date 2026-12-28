@@ -108,14 +108,14 @@ class JobQueueConcurrencyTest {
             return new JobProcessingService(jobRepository) {
                 @Override
                 public void process(JobMessage message, boolean redelivered) {
-                    increment(DELIVERIES, message.getJobId());
+                    increment(DELIVERIES, message.jobId());
                     super.process(message, redelivered);
                 }
 
                 @Override
-                protected void simulateWork(JobMessage message) throws InterruptedException {
-                    increment(EXECUTIONS, message.getJobId());
-                    super.simulateWork(message);
+                protected void simulateWork(Job job) throws InterruptedException {
+                    increment(EXECUTIONS, job.getId());
+                    super.simulateWork(job);
                 }
             };
         }
@@ -242,7 +242,7 @@ class JobQueueConcurrencyTest {
     void redeliveredMessageTakesOverJobStuckInProcessing() {
         UUID id = UUID.randomUUID();
         jobRepository.save(new Job(id, "takeover-test", "payload", JobStatus.PROCESSING, Instant.now()));
-        JobMessage message = message(id, "takeover-test", "payload");
+        JobMessage message = new JobMessage(id);
 
         jobProcessingService.process(message, false);
         assertThat(jobRepository.findById(id)).get().extracting(Job::getStatus).isEqualTo(JobStatus.PROCESSING);
@@ -264,18 +264,10 @@ class JobQueueConcurrencyTest {
     private void submit(UUID id, String payload) {
         jobRepository.save(new Job(id, LOAD_TEST_TYPE, payload, JobStatus.PENDING, Instant.now()));
 
-        JobMessage message = message(id, LOAD_TEST_TYPE, payload);
+        JobMessage message = new JobMessage(id);
         for (int copy = 0; copy < COPIES_PER_JOB; copy++) {
             rabbitTemplate.convertAndSend(RabbitConfig.JOB_QUEUE, message);
         }
-    }
-
-    private static JobMessage message(UUID id, String type, String payload) {
-        JobMessage message = new JobMessage();
-        message.setJobId(id);
-        message.setType(type);
-        message.setPayload(payload);
-        return message;
     }
 
     private void awaitAllTerminal(long startNanos) throws InterruptedException {

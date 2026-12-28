@@ -33,7 +33,7 @@ public class JobProcessingService {
      * @param redelivered RabbitMQ's redelivered flag for this message
      */
     public void process(JobMessage message, boolean redelivered) {
-        UUID jobId = message.getJobId();
+        UUID jobId = message.jobId();
 
         System.out.println("Looking up job: " + jobId);
 
@@ -50,7 +50,7 @@ public class JobProcessingService {
         System.out.println("Marked PROCESSING: " + jobId);
 
         try {
-            simulateWork(message);
+            simulateWork(job);
 
             job.setStatus(JobStatus.COMPLETED);
             job.setErrorMessage(null);
@@ -67,10 +67,10 @@ public class JobProcessingService {
         }
     }
 
-    protected void simulateWork(JobMessage message) throws InterruptedException {
+    protected void simulateWork(Job job) throws InterruptedException {
         Thread.sleep(3000);
 
-        if ("FAIL".equalsIgnoreCase(message.getPayload())) {
+        if ("FAIL".equalsIgnoreCase(job.getInputText())) {
             throw new RuntimeException("Simulated job failure");
         }
     }

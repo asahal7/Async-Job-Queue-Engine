@@ -1,32 +1,27 @@
 package com.abdimaalik.api.config;
 
-import org.springframework.amqp.core.Queue;
-import org.springframework.amqp.rabbit.connection.ConnectionFactory;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * The API only knows the exchange it publishes to. The worker owns the queues and bindings. If no queue
+ * is bound yet, the broker returns the message as unroutable and the outbox keeps it for later.
+ */
 @Configuration
 public class RabbitConfig {
 
-    public static final String JOB_QUEUE = "job.queue";
+    public static final String JOBS_EXCHANGE = "jobs";
+    public static final String EXTRACT_ROUTING_KEY = "extract";
 
     @Bean
-    public Queue jobQueue() {
-        return new Queue(JOB_QUEUE);
+    DirectExchange jobsExchange() {
+        return new DirectExchange(JOBS_EXCHANGE);
     }
 
     @Bean
-    public Jackson2JsonMessageConverter messageConverter() {
+    Jackson2JsonMessageConverter messageConverter() {
         return new Jackson2JsonMessageConverter();
-    }
-
-    @Bean
-    public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory,
-                                         Jackson2JsonMessageConverter messageConverter) {
-        RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
-        rabbitTemplate.setMessageConverter(messageConverter);
-        return rabbitTemplate;
     }
 }
