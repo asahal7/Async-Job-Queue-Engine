@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+
+      # No API key is needed: tests use a fake extractor or a local HTTP server instead of Gemini.
+      - name: api-service (unit + integration tests)
+        run: mvn -B -ntp package
+        working-directory: api-service
+
+      - name: worker-service (unit + integration + load tests)
+        run: mvn -B -ntp package
+        working-directory: worker-service
+
+      - name: system-tests (real jars, killed worker, broker and database restarts)
+        run: mvn -B -ntp test
+        working-directory: system-tests
+
+      - name: Docker Compose file and images build
+        run: |
+          cp .env.example .env
+          docker compose build --quiet
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: '*/target/surefire-reports'
