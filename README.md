@@ -1,148 +1,152 @@
-# Async Job Queue Engine
+# Invoice Extraction Service
 
-A distributed job processing system built in Java and Spring Boot, designed around the guarantees required for reliable async execution — idempotent processing, formal job state management, and at-least-once delivery semantics.
+[![CI](https://github.com/asahal7/Async-Job-Queue-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/asahal7/Async-Job-Queue-Engine/actions/workflows/ci.yml)
 
----
+Send the raw text of an invoice and get structured, checked data back. A worker asks an LLM (Gemini) to read the invoice, and Java verifies the answer before anyone relies on it.
 
-## Architecture
+The project is mainly about reliability: a submitted job is not lost when RabbitMQ, PostgreSQL or a worker goes down, and a wrong answer from the model is flagged instead of passed on.
 
-Two-service architecture communicating via RabbitMQ:
+**Stack:** Java 21, Spring Boot 3.3, PostgreSQL 16, RabbitMQ 3.13, Flyway, Gemini API, Testcontainers, Docker Compose, GitHub Actions
 
-```
-┌─────────────────┐        ┌─────────────┐        ┌──────────────────┐
-│   API Service   │───────▶│  RabbitMQ   │───────▶│  Worker Service  │
-│  (Job Submit)   │        │   (Queue)   │        │  (Job Processor) │
-└─────────────────┘        └─────────────┘        └──────────────────┘
-         │                                                  │
-         └──────────────┬───────────────────────────────────┘
-                        ▼
-                  ┌──────────────┐
-                  │  PostgreSQL  │
-                  │ (Job State)  │
-                  └──────────────┘
-```
+## How it works
 
-**API Service** — accepts job submission requests, persists initial job state, and publishes messages to RabbitMQ.
-
-**Worker Service** — listens for messages on the queue, processes jobs, and updates job state in PostgreSQL.
-
----
-
-## Job State Machine
-
-Every job transitions through a formal state machine:
-
-```
-PENDING ──▶ PROCESSING ──▶ COMPLETED
-                │
-                └──────────▶ FAILED
+```mermaid
+flowchart LR
+    Client -->|POST /jobs| API[api-service]
+    API -->|job + outbox row,<br/>one transaction| DB[(PostgreSQL)]
+    API -->|outbox publisher,<br/>waits for confirm| Q[[jobs.extract]]
+    Q --> W[worker-service]
+    W -->|claim, save result| DB
+    W -->|invoice text| LLM[Gemini]
+    W -->|temporary error| R[[retry queues<br/>5 s, 30 s, 2 min]]
+    R -->|delay over| Q
+    Q -->|cannot be processed| D[[jobs.dead]]
 ```
 
-State is persisted in PostgreSQL, ensuring durability across service restarts.
-
----
-
-## Key Engineering Decisions
-
-**Idempotent job processing** — each job carries a unique ID. Before doing any work, the worker claims the job with a single conditional `UPDATE … SET status = 'PROCESSING' WHERE id = ? AND status = 'PENDING'` (compare-and-set in PostgreSQL). Exactly one delivery can win the claim, even across concurrent consumers and worker replicas. Any other delivery of the same job is acknowledged and skipped without doing the work, whether the job is already `COMPLETED`/`FAILED` or another worker is running it right now.
-
-**At-least-once delivery** — RabbitMQ redelivers a message if the worker holding it disconnects before acknowledging it. If that redelivered message finds its job still in `PROCESSING`, the worker that held it is gone, so the redelivery takes the job over instead of skipping it. A crashed worker therefore never leaves a job stuck. Together with the claim, every job reaches a terminal state, and its work runs once unless the worker running it loses its broker connection mid-job.
-
-**Decoupled services** — the API service never calls the worker directly. All communication flows through the queue, allowing each service to scale and fail independently.
-
-**Durable job state** — PostgreSQL acts as the source of truth for job state, not the queue. This means job status is queryable and survives broker restarts.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
+| Status | Meaning |
 |---|---|
-| Language | Java |
-| Framework | Spring Boot |
-| Messaging | RabbitMQ |
-| Database | PostgreSQL |
-| ORM | Spring Data JPA |
-| Orchestration | Docker Compose |
-
----
-
-## Running Locally
-
-**Prerequisites:** Docker and Docker Compose installed.
-
-```
-git clone https://github.com/asahal7/Async-Job-Queue-Engine.git
-cd Async-Job-Queue-Engine
-cp .env.example .env   # then set the passwords (and GEMINI_API_KEY)
-docker compose up --build
-```
-
-All services and infrastructure spin up via Docker Compose. No manual database or broker setup required.
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/jobs` | Submit a new job |
-| GET | `/jobs/{id}` | Get job status by ID |
-
-**POST `/jobs` request body:**
-```json
-{
-  "type": "INVOICE_EXTRACTION",
-  "text": "raw invoice text"
-}
-```
-
----
+| `PENDING` | Waiting for a worker, or for the next retry |
+| `PROCESSING` | A worker has claimed the job |
+| `COMPLETED` | Extracted, and every check passed |
+| `NEEDS_REVIEW` | Extracted, but at least one check failed; `reviewReasons` says which |
+| `FAILED` | Permanent error, or retries used up; can be retried by hand |
 
 ## Results
 
-**1,000 concurrent jobs, each delivered twice → 2,000 deliveries, 1,000 executions: 0 duplicate executions, 0 lost, 0 stuck.**
+All numbers were measured on an 8 GB Apple Silicon Mac with Docker limited to 4 GB.
 
-[`JobQueueConcurrencyTest`](worker-service/src/test/java/com/abdimaalik/worker/JobQueueConcurrencyTest.java) runs the real worker against real PostgreSQL and RabbitMQ (JUnit 5 + Testcontainers):
+**Load test with a fake extractor** (three runs). 1,000 jobs submitted at once, every message sent twice, 100 consumers in one worker process, 10% permanent failures and 10% needing one retry:
 
-- 32 producer threads submit 1,000 jobs at the same moment, the same way the API service does it (persist `PENDING`, then publish). Every 10th job is set up to fail.
-- Every message is then published a second time to simulate duplicate delivery. The two copies sit next to each other in the queue, so they reach two of the 100 competing consumers (prefetch = 1) at almost the same moment. In a logged run, all 1,000 duplicates arrived while the first copy was still `PROCESSING`, a real race on the claim.
-- The test then checks that every job reached its expected terminal state (`COMPLETED`, or `FAILED` with its error message), that none was lost or left in `PENDING`/`PROCESSING`, that every job's work ran exactly once, and that the queue is empty.
-- A second test covers crash recovery: a job left in `PROCESSING` is skipped by an ordinary duplicate, taken over by a redelivered message, and never re-run once it is terminal.
-- Disabling the claim makes the main test fail with duplicate executions, so the test really detects the problem.
-
-| Metric | Result |
+| | |
 |---|---|
-| Jobs submitted | 1,000 (32 concurrent producers) |
-| Messages delivered | 2,000 (1,000 injected duplicates) |
-| Job executions | 1,000 (0 duplicate executions, 1,000 duplicates skipped) |
-| COMPLETED / FAILED | 900 / 100 (exactly as expected) |
-| Lost / stuck / wrong state | 0 / 0 / 0 |
-| Messages left in queue | 0 |
-| Submission throughput | 630–1,650 jobs/s (DB write + 2 publishes per job) |
-| End-to-end throughput | 31.0–32.6 jobs/s: 93–98% of the 33.3 jobs/s maximum for 100 workers × 3 s of simulated work |
-| Submit-to-terminal time | 30.7–32.3 s |
+| Lost jobs, or jobs in the wrong final state | 0 |
+| Duplicate extractor calls | 0 (1,100 needed, 1,100 made, from 2,000 messages plus retries) |
+| Throughput | 93 to 97 jobs/s with a simulated 800 ms per call |
 
-Measured on an 8 GB Apple Silicon Mac (Docker limited to 4 GB); ranges cover two runs. The correctness results were identical in both runs. End-to-end throughput is capped by the worker's fixed 3 s `simulateWork` delay. The figure shows how close the queue gets to that cap, not how fast the hardware is.
+**Extraction quality with real Gemini** (`gemini-3.5-flash-lite`, one run, [details](evaluation/results.md)). 50 invented invoices in five layouts, three languages and four currencies:
 
-Run it (Docker required; skipped automatically if Docker is unavailable):
+| | |
+|---|---|
+| Fields correct | 1,136 of 1,136 |
+| Good invoices accepted | 40 of 40 |
+| Invoices with a deliberate defect sent to review | 10 of 10 |
 
-```
-cd worker-service
-mvn test -Dtest=JobQueueConcurrencyTest
-```
+These invoices are clean, computer-generated text, so this shows that the pipeline works. It does not predict accuracy on real invoices, which are messier.
 
----
+**Failures covered by tests:** worker killed with SIGKILL mid-job, worker cut off from the broker, RabbitMQ stopped during submits, PostgreSQL restarted mid-job, rate limits, timeouts, malformed messages, and unusable model output. There are 127 automated tests, and CI runs all of them.
 
-## Project Structure
+## Run it
 
-```
-├── api-service/                    # Job submission and REST API
-├── worker-service/                 # Job processing and queue listeners
-└── docker-compose.yml              # Full local orchestration
+You need Docker and a [Gemini API key](https://aistudio.google.com/apikey).
+
+```sh
+cp .env.example .env        # set the two passwords and GEMINI_API_KEY
+docker compose up --build
 ```
 
----
+No key? Set `EXTRACTOR_PROVIDER=stub` in `.env`. The stub always returns the same invented invoice.
+
+```sh
+curl -i localhost:8080/jobs \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: demo-1' \
+  -d '{"type": "INVOICE_EXTRACTION", "text": "PENBRIGHT JOINERY LTD\nInvoice No: PJ-0417  Date: 3 April 2025\nOak shelf 4 x 62.50 = 250.00\nSubtotal GBP 250.00, VAT 50.00, Total 300.00"}'
+
+curl localhost:8080/jobs/<jobId>
+```
+
+A finished job looks like this (timestamps left out):
+
+```json
+{
+  "jobId": "3614f95a-1351-4fef-a725-a9ecae905ed1",
+  "type": "INVOICE_EXTRACTION",
+  "status": "COMPLETED",
+  "attempts": 1,
+  "lastError": null,
+  "result": {
+    "supplier": "PENBRIGHT JOINERY LTD",
+    "invoiceNumber": "PJ-0417",
+    "date": "2025-04-03",
+    "currency": "GBP",
+    "lineItems": [{"description": "Oak shelf", "quantity": "4", "unitPrice": "62.50", "amount": "250.00"}],
+    "subtotal": "250.00",
+    "tax": "50.00",
+    "total": "300.00"
+  },
+  "reviewReasons": null
+}
+```
+
+Amounts are strings so that clients do not read money into floating point numbers.
+
+## API
+
+| Request | Success | Errors |
+|---|---|---|
+| `POST /jobs` | 202 | 400 invalid input, 413 body over 256 KB, 422 `Idempotency-Key` reused with another body |
+| `GET /jobs/{id}` | 200 | 400 malformed id, 404 unknown job |
+| `POST /jobs/{id}/retry` | 202 | 404 unknown job, 409 job is not `FAILED` |
+
+`text` can be up to 20,000 characters. Sending the same `Idempotency-Key` and body again returns the original job with `Idempotent-Replayed: true`. Errors are `application/problem+json`. There is a [Postman collection](postman/invoice-extraction.postman_collection.json) for all of this.
+
+## Design
+
+- **No lost jobs.** The job and an outbox row are saved in one transaction. A publisher sends the message and marks it sent only after RabbitMQ confirms it.
+- **One owner per job.** A worker claims a job with a single conditional `UPDATE`, so a duplicate message finds the job taken and is dropped.
+- **Crash recovery.** RabbitMQ redelivers the message of a lost worker, and the next worker takes the job over. Every claim gets a new fencing token, so a worker that was only cut off cannot overwrite the newer result later.
+- **Bounded retries.** Temporary errors are retried after 5 s, 30 s and 2 min. Permanent errors are not retried. The queue also has a delivery limit, so no message can loop forever.
+- **Untrusted model output.** Every field is checked by type, format and range. Line items must add up to the subtotal, and subtotal plus tax must equal the total, all in `BigDecimal`. Supplier and invoice number must appear in the submitted text.
+
+## Tests
+
+You need JDK 21 and Docker. No API key is used.
+
+```sh
+(cd api-service && mvn package)
+(cd worker-service && mvn package)    # includes the load test
+(cd system-tests && mvn test)         # runs the two jars built above in containers
+```
+
+To repeat the evaluation with real Gemini, which takes about five minutes: `evaluation/run.sh`.
+
+## Limits
+
+- There is no authentication, so do not expose the API publicly as it is.
+- A job in `NEEDS_REVIEW` shows its reasons, but there is no way to correct or approve it yet.
+- Work can run twice if a worker is cut off but still alive. Only one result is saved, but Gemini is called twice.
+- Request pacing is per worker process. With several workers, divide `GEMINI_REQUESTS_PER_MINUTE` between them.
+- PostgreSQL and RabbitMQ run as single instances without persistent volumes in the Compose setup.
+
+## Project structure
+
+```
+api-service/       REST API, database migrations, outbox publisher
+worker-service/    queue consumer, Gemini client, validation, retries
+system-tests/      tests that run both services as real processes
+evaluation/        invented invoices, answer key, results
+postman/           API collection
+```
 
 ## Connect
 
