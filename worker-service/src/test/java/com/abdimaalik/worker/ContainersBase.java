@@ -17,6 +17,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers(disabledWithoutDocker = true)
 @DirtiesContext
 @TestPropertySource(properties = {
+        "extractor.provider=stub", // never call Gemini from integration tests
         "spring.flyway.enabled=true",
         "spring.flyway.locations=filesystem:../api-service/src/main/resources/db/migration"
 })

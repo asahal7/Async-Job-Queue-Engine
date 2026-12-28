@@ -3,6 +3,9 @@ package com.abdimaalik.worker.domain;
 import java.time.Instant;
 import java.util.UUID;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -37,6 +40,15 @@ public class Job {
     @Column(columnDefinition = "TEXT")
     private String lastError;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String result;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String reviewReasons;
+
+    @Column(columnDefinition = "TEXT")
+    private String rawOutput;
+
     @Column(nullable = false)
     private Instant createdAt;
 
@@ -62,6 +74,9 @@ public class Job {
     public int getAttempts() { return attempts; }
     public long getClaimToken() { return claimToken; }
     public String getLastError() { return lastError; }
+    public String getResult() { return result; }
+    public String getReviewReasons() { return reviewReasons; }
+    public String getRawOutput() { return rawOutput; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

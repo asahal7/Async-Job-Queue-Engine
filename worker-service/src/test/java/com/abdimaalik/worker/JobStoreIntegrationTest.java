@@ -23,10 +23,13 @@ import com.abdimaalik.worker.domain.JobStatus;
 import com.abdimaalik.worker.repository.JobRepository;
 import com.abdimaalik.worker.store.ClaimedJob;
 import com.abdimaalik.worker.store.JobStore;
+import com.abdimaalik.worker.validation.ValidationResult;
 
 @SpringBootTest
 @Import(FakeExtractor.Config.class)
 class JobStoreIntegrationTest extends ContainersBase {
+
+    private static final ValidationResult OK = new ValidationResult(null, List.of());
 
     @Autowired JobStore store;
     @Autowired JobRepository jobs;
@@ -67,9 +70,9 @@ class JobStoreIntegrationTest extends ContainersBase {
 
         assertThat(store.fail(old, "late")).isFalse();
         assertThat(store.releaseForRetry(old, "late")).isFalse();
-        assertThat(store.complete(old)).isFalse();
+        assertThat(store.saveResult(old, OK, "{}")).isFalse();
         assertThat(jobs.findById(id).orElseThrow().getStatus()).isEqualTo(JobStatus.PROCESSING);
 
-        assertThat(store.complete(current)).isTrue();
+        assertThat(store.saveResult(current, OK, "{}")).isTrue();
     }
 }

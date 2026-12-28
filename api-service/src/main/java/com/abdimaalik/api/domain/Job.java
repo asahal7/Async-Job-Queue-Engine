@@ -1,7 +1,12 @@
 package com.abdimaalik.api.domain;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -40,6 +45,12 @@ public class Job {
     @Column(columnDefinition = "TEXT")
     private String lastError;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    private InvoiceResult result;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List<String> reviewReasons;
+
     @Column(nullable = false)
     private Instant createdAt;
 
@@ -70,6 +81,8 @@ public class Job {
     public String getRequestHash() { return requestHash; }
     public int getAttempts() { return attempts; }
     public String getLastError() { return lastError; }
+    public InvoiceResult getResult() { return result; }
+    public List<String> getReviewReasons() { return reviewReasons; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

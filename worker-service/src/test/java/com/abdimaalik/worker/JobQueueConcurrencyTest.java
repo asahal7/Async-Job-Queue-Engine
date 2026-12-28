@@ -134,7 +134,7 @@ class JobQueueConcurrencyTest extends ContainersBase {
     }
 
     private Expected script(UUID id, int kind) {
-        String text = "invoice " + id;
+        String text = TestInvoices.textFor(id);
         FakeExtractor.Step ok = () -> {
             Thread.sleep(FAKE_LATENCY_MS);
             return TestInvoices.valid();

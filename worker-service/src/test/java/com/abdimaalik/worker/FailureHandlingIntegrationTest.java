@@ -45,7 +45,7 @@ class FailureHandlingIntegrationTest extends ContainersBase {
     @Autowired JdbcTemplate jdbc;
 
     private final UUID id = UUID.randomUUID();
-    private final String text = "invoice " + id;
+    private final String text = TestInvoices.textFor(id);
 
     @BeforeEach
     void emptyDeadLetterQueue() {

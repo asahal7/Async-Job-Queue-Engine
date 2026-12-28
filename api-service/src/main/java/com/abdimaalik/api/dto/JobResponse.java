@@ -1,8 +1,10 @@
 package com.abdimaalik.api.dto;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
+import com.abdimaalik.api.domain.InvoiceResult;
 import com.abdimaalik.api.domain.Job;
 import com.abdimaalik.api.domain.JobStatus;
 import com.abdimaalik.api.domain.JobType;
@@ -14,11 +16,13 @@ public record JobResponse(
         JobStatus status,
         int attempts,
         String lastError,
+        InvoiceResult result,
+        List<String> reviewReasons,
         Instant createdAt,
         Instant updatedAt) {
 
     public static JobResponse from(Job job) {
         return new JobResponse(job.getId(), job.getType(), job.getStatus(), job.getAttempts(),
-                job.getLastError(), job.getCreatedAt(), job.getUpdatedAt());
+                job.getLastError(), job.getResult(), job.getReviewReasons(), job.getCreatedAt(), job.getUpdatedAt());
     }
 }

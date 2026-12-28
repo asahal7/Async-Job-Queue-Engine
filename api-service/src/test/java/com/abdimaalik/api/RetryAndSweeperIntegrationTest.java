@@ -58,11 +58,25 @@ class RetryAndSweeperIntegrationTest extends ContainersBase {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"PENDING", "PROCESSING", "COMPLETED"})
+    @ValueSource(strings = {"PENDING", "PROCESSING", "COMPLETED", "NEEDS_REVIEW"})
     void onlyFailedJobsCanBeRetried(String status) throws Exception {
         insert(status, 1, 0);
         mvc.perform(post("/jobs/{id}/retry", id)).andExpect(status().isConflict());
         assertThat(outboxRows()).isZero();
+    }
+
+    @Test
+    void resultAndReviewReasonsAreReturned() throws Exception {
+        insert("NEEDS_REVIEW", 1, 0);
+        jdbc.update("""
+                UPDATE jobs SET review_reasons = '["total is missing"]', result = '{"supplier": "Stub Ltd",
+                    "lineItems": [{"description": "a", "amount": "1.10"}], "subtotal": "1.10", "total": null}'""");
+        mvc.perform(get("/jobs/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("NEEDS_REVIEW"))
+                .andExpect(jsonPath("$.reviewReasons[0]").value("total is missing"))
+                .andExpect(jsonPath("$.result.supplier").value("Stub Ltd"))
+                .andExpect(jsonPath("$.result.lineItems[0].amount").value("1.10"));
     }
 
     @Test

@@ -30,3 +30,15 @@ spring:
 worker:
   retry:
     delays: ${WORKER_RETRY_DELAYS:5s,30s,2m}   # one entry per retry, so 4 attempts in total
+
+extractor:
+  provider: ${EXTRACTOR_PROVIDER:gemini}   # gemini, or stub to run without an API key
+  stub:
+    delay: ${EXTRACTOR_STUB_DELAY:500ms}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+  base-url: https://generativelanguage.googleapis.com
+  timeout: 30s
+  requests-per-minute: ${GEMINI_REQUESTS_PER_MINUTE:10}   # per worker process

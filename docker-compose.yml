@@ -29,6 +29,7 @@ services:
   api-service:
     build:
       context: ./api-service
+    restart: on-failure
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-async_job_queue}
       DB_USERNAME: ${POSTGRES_USER:-app}
@@ -52,6 +53,7 @@ services:
   worker-service:
     build:
       context: ./worker-service
+    restart: on-failure   # RabbitMQ redelivers whatever a crashed worker was doing
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-async_job_queue}
       DB_USERNAME: ${POSTGRES_USER:-app}
@@ -60,6 +62,9 @@ services:
       RABBITMQ_USERNAME: ${RABBITMQ_USER:-app}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_REQUESTS_PER_MINUTE: ${GEMINI_REQUESTS_PER_MINUTE:-10}
+      EXTRACTOR_PROVIDER: ${EXTRACTOR_PROVIDER:-gemini}
     depends_on:
       # The API service runs the Flyway migrations; the worker validates the schema on startup.
       api-service:

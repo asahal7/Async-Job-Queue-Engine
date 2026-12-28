@@ -15,6 +15,8 @@ import com.abdimaalik.worker.extraction.TransientExtractionException;
 import com.abdimaalik.worker.repository.JobRepository;
 import com.abdimaalik.worker.store.ClaimedJob;
 import com.abdimaalik.worker.store.JobStore;
+import com.abdimaalik.worker.validation.InvoiceValidator;
+import com.abdimaalik.worker.validation.ValidationResult;
 
 /**
  * Handles one delivery of a job message. How this method ends decides what RabbitMQ does with it:
@@ -29,14 +31,16 @@ public class JobProcessingService {
     private final JobStore store;
     private final JobRepository jobs;
     private final InvoiceExtractor extractor;
+    private final InvoiceValidator validator;
     private final RetryPolicy retryPolicy;
     private final RetryScheduler retryScheduler;
 
     public JobProcessingService(JobStore store, JobRepository jobs, InvoiceExtractor extractor,
-                                RetryPolicy retryPolicy, RetryScheduler retryScheduler) {
+                                InvoiceValidator validator, RetryPolicy retryPolicy, RetryScheduler retryScheduler) {
         this.store = store;
         this.jobs = jobs;
         this.extractor = extractor;
+        this.validator = validator;
         this.retryPolicy = retryPolicy;
         this.retryScheduler = retryScheduler;
     }
@@ -69,9 +73,11 @@ public class JobProcessingService {
             return;
         }
 
-        String json;
+        String output;
+        ValidationResult validation;
         try {
-            json = extractor.extract(job.inputText());
+            output = extractor.extract(job.inputText());
+            validation = validator.validate(output, job.inputText());
         } catch (InterruptedException e) {
             // Shutting down. Leave the job in PROCESSING; the redelivered message will take it over.
             Thread.currentThread().interrupt();
@@ -85,8 +91,9 @@ public class JobProcessingService {
             return;
         }
 
-        if (store.complete(job)) {
-            log.info("Job {} finished on attempt {}", jobId, job.attempt());
+        // Bad output is a result, not an error: asking the same model again would likely give the same answer.
+        if (store.saveResult(job, validation, output)) {
+            log.info("Job {} finished on attempt {}, problems found: {}", jobId, job.attempt(), validation.problems().size());
         } else {
             logFenced(job);
         }

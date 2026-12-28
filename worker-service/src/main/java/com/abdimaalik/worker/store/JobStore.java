@@ -6,6 +6,10 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import com.abdimaalik.worker.validation.ValidationResult;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 /**
  * Every job state change the worker makes. Each one is a single conditional UPDATE, so PostgreSQL
  * decides the winner when several workers act on one job at the same time.
@@ -14,9 +18,11 @@ import org.springframework.stereotype.Repository;
 public class JobStore {
 
     private final JdbcTemplate jdbc;
+    private final ObjectMapper json;
 
-    public JobStore(JdbcTemplate jdbc) {
+    public JobStore(JdbcTemplate jdbc, ObjectMapper json) {
         this.jdbc = jdbc;
+        this.json = json;
     }
 
     /**
@@ -35,24 +41,45 @@ public class JobStore {
                 id, takeOver).stream().findFirst();
     }
 
-    public boolean complete(ClaimedJob job) {
-        return finishAttempt(job, "COMPLETED", null);
+    /** COMPLETED if every check passed, otherwise NEEDS_REVIEW with the reasons. */
+    public boolean saveResult(ClaimedJob job, ValidationResult validation, String rawOutput) {
+        return jdbc.update("""
+                UPDATE jobs SET status = ?, result = ?::jsonb, review_reasons = ?::jsonb, raw_output = ?,
+                                last_error = NULL, updated_at = now()
+                 WHERE id = ? AND status = 'PROCESSING' AND claim_token = ?""",
+                validation.accepted() ? "COMPLETED" : "NEEDS_REVIEW",
+                toJson(validation.invoice()),
+                validation.accepted() ? null : toJson(validation.problems()),
+                storable(rawOutput), job.id(), job.token()) == 1;
     }
 
     /** Back to PENDING; the delayed retry message will claim it again. */
     public boolean releaseForRetry(ClaimedJob job, String error) {
-        return finishAttempt(job, "PENDING", error);
+        return recordError(job, "PENDING", error);
     }
 
     public boolean fail(ClaimedJob job, String error) {
-        return finishAttempt(job, "FAILED", error);
+        return recordError(job, "FAILED", error);
     }
 
     /** @return false if this worker no longer owns the job; its outcome must then be thrown away */
-    private boolean finishAttempt(ClaimedJob job, String status, String error) {
+    private boolean recordError(ClaimedJob job, String status, String error) {
         return jdbc.update("""
                 UPDATE jobs SET status = ?, last_error = ?, updated_at = now()
                  WHERE id = ? AND status = 'PROCESSING' AND claim_token = ?""",
-                status, error, job.id(), job.token()) == 1;
+                status, storable(error), job.id(), job.token()) == 1;
+    }
+
+    private String toJson(Object value) {
+        try {
+            return value == null ? null : json.writeValueAsString(value);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Model output and provider messages are untrusted; PostgreSQL text cannot hold NUL or broken surrogates. */
+    private static String storable(String s) {
+        return s == null ? null : s.replaceAll("[\\x00\\p{Cs}]", "\uFFFD");
     }
 }
