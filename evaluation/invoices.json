@@ -1,0 +1,2006 @@
+[
+ {
+  "id": "01",
+  "layout": "table",
+  "defect": null,
+  "text": "Larkmoor Office Supplies Ltd\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: 25/3000\nYour order: PO-18397\nInvoice date: 2025-05-27\nPayment due: 2025-06-26\nBill to: Ostermere Primary School\n\nDescription               Qty    Unit price        Amount\nSite visit                  4        397.05       1588.20\nA4 paper box                5        292.59       1462.95\nLogo design                12        301.58       3618.96\nDesk lamp                   3        831.58       2494.74\nSteel bracket              10        132.28       1322.80\n\nSubtotal GBP 10487.65\nVAT (20%) GBP 2097.53\nTotal due GBP 12585.18",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Larkmoor Office Supplies Ltd",
+   "invoiceNumber": "25/3000",
+   "date": "2025-05-27",
+   "currency": "GBP",
+   "subtotal": "10487.65",
+   "tax": "2097.53",
+   "total": "12585.18",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "4",
+     "unitPrice": "397.05",
+     "amount": "1588.20"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "5",
+     "unitPrice": "292.59",
+     "amount": "1462.95"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "12",
+     "unitPrice": "301.58",
+     "amount": "3618.96"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "3",
+     "unitPrice": "831.58",
+     "amount": "2494.74"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "10",
+     "unitPrice": "132.28",
+     "amount": "1322.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "02",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Pellwick Office Supplies Ltd ***\nNo. INV-2001\nDate 2025-05-14\nLogo design 2 x £389.89 = £779.78\nSite visit 7 x £132.10 = £924.70\nCopper pipe 22mm 5 x £183.70 = £918.50\nPrinter toner 5 x £339.84 = £1,699.20\nNet £4,322.18\nTax 10% £432.22\nTOTAL £4,754.40 GBP\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Pellwick Office Supplies Ltd",
+   "invoiceNumber": "INV-2001",
+   "date": "2025-05-14",
+   "currency": "GBP",
+   "subtotal": "4322.18",
+   "tax": "432.22",
+   "total": "4754.40",
+   "lineItems": [
+    {
+     "description": "Logo design",
+     "quantity": "2",
+     "unitPrice": "389.89",
+     "amount": "779.78"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "7",
+     "unitPrice": "132.10",
+     "amount": "924.70"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "5",
+     "unitPrice": "183.70",
+     "amount": "918.50"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "5",
+     "unitPrice": "339.84",
+     "amount": "1699.20"
+    }
+   ]
+  }
+ },
+ {
+  "id": "03",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Dunwhistle Primary School team,\n\nThanks for your business. This is invoice INV-2002, issued on Jul 14, 2025 for your order PO-51091.\n\nWhat we did:\n- Delivery: 2 at £860.88 each, £1721.76\n- Logo design: 11 at £387.01 each, £4257.11\n- Site visit: 8 at £183.27 each, £1466.16\n- Printer toner: 12 at £751.34 each, £9016.08\n- Desk lamp: 12 at £172.53 each, £2070.36\n- Training session: 3 at £817.70 each, £2453.10\n\nThat makes £20984.57 before tax. Tax at 20% is £4196.91, so please pay £25181.48 (GBP) by Aug 13, 2025.\n\nBest wishes,\nAccounts department\nThornbury Web Studio LLC",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Thornbury Web Studio LLC",
+   "invoiceNumber": "INV-2002",
+   "date": "2025-07-14",
+   "currency": "GBP",
+   "subtotal": "20984.57",
+   "tax": "4196.91",
+   "total": "25181.48",
+   "lineItems": [
+    {
+     "description": "Delivery",
+     "quantity": "2",
+     "unitPrice": "860.88",
+     "amount": "1721.76"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "11",
+     "unitPrice": "387.01",
+     "amount": "4257.11"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "8",
+     "unitPrice": "183.27",
+     "amount": "1466.16"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "12",
+     "unitPrice": "751.34",
+     "amount": "9016.08"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "12",
+     "unitPrice": "172.53",
+     "amount": "2070.36"
+    },
+    {
+     "description": "Training session",
+     "quantity": "3",
+     "unitPrice": "817.70",
+     "amount": "2453.10"
+    }
+   ]
+  }
+ },
+ {
+  "id": "04",
+  "layout": "german",
+  "defect": null,
+  "text": "Quillhaven Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: INV-2003\nRechnungsdatum: 25.02.2025\nZahlbar bis: 27.03.2025\nKunde: Averstone Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nSite visit | 8 | 297,10 | 2.376,80\nDelivery | 7 | 182,57 | 1.277,99\nPrinter toner | 7 | 607,15 | 4.250,05\nTraining session | 2 | 877,53 | 1.755,06\nDiscount |  |  | -965,99\n\nNettobetrag: 8.693,91 €\nMwSt. 19 %: 1.651,84 €\nGesamtbetrag: 10.345,75 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Quillhaven Werkzeugbau GmbH",
+   "invoiceNumber": "INV-2003",
+   "date": "2025-02-25",
+   "currency": "EUR",
+   "subtotal": "8693.91",
+   "tax": "1651.84",
+   "total": "10345.75",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "8",
+     "unitPrice": "297.10",
+     "amount": "2376.80"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "7",
+     "unitPrice": "182.57",
+     "amount": "1277.99"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "7",
+     "unitPrice": "607.15",
+     "amount": "4250.05"
+    },
+    {
+     "description": "Training session",
+     "quantity": "2",
+     "unitPrice": "877.53",
+     "amount": "1755.06"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-965.99"
+    }
+   ]
+  }
+ },
+ {
+  "id": "05",
+  "layout": "french",
+  "defect": null,
+  "text": "Brackenfold Services SAS\n7 rue de l'Exemple\n\nFACTURE n° 34/3004\nDate de facturation : 18/07/2025\nÉchéance : 17/08/2025\nClient : Mirrowdale Primary School\n\nSteel bracket ; 3 x 333,49 € ; 1.000,47 €\n\nTotal HT : 1.000,47 €\nTVA 20 % : 200,09 €\nTotal TTC : 1.200,56 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Brackenfold Services SAS",
+   "invoiceNumber": "34/3004",
+   "date": "2025-07-18",
+   "currency": "EUR",
+   "subtotal": "1000.47",
+   "tax": "200.09",
+   "total": "1200.56",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "3",
+     "unitPrice": "333.49",
+     "amount": "1000.47"
+    }
+   ]
+  }
+ },
+ {
+  "id": "06",
+  "layout": "table",
+  "defect": null,
+  "text": "OSTERMERE JOINERY LTD\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: INV-2005\nYour order: PO-56190\nInvoice date: 2025-03-18\nPayment due: 2025-04-17\nBill to: Kestrelby Primary School\n\nDescription               Qty    Unit price        Amount\nSite visit                  7         26.13        182.91\nDesk lamp                   5        586.71       2933.55\nPrinter toner              11        884.68       9731.48\nOak shelf                   6         23.13        138.78\nCopper pipe 22mm            4        785.35       3141.40\nLogo design                 6        175.87       1055.22\n\nSubtotal USD 17183.34\nVAT (5%) USD 859.17\nTotal due USD 18042.51",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Ostermere Joinery Ltd",
+   "invoiceNumber": "INV-2005",
+   "date": "2025-03-18",
+   "currency": "USD",
+   "subtotal": "17183.34",
+   "tax": "859.17",
+   "total": "18042.51",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "7",
+     "unitPrice": "26.13",
+     "amount": "182.91"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "5",
+     "unitPrice": "586.71",
+     "amount": "2933.55"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "11",
+     "unitPrice": "884.68",
+     "amount": "9731.48"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "6",
+     "unitPrice": "23.13",
+     "amount": "138.78"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "4",
+     "unitPrice": "785.35",
+     "amount": "3141.40"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "6",
+     "unitPrice": "175.87",
+     "amount": "1055.22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "07",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Fennimarsh Web Studio LLC ***\nNo. 10/3006\nDate 28 May 2025\nSteel bracket 10 x $44.85 = $448.50\nHosting, 1 month 5 x $652.53 = $3262.65\nPrinter toner 12 x $670.52 = $8046.24\nOak shelf 7 x $805.25 = $5636.75\nNet $17394.14\nTax 5% $869.71\nTOTAL $18263.85 USD\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Fennimarsh Web Studio LLC",
+   "invoiceNumber": "10/3006",
+   "date": "2025-05-28",
+   "currency": "USD",
+   "subtotal": "17394.14",
+   "tax": "869.71",
+   "total": "18263.85",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "10",
+     "unitPrice": "44.85",
+     "amount": "448.50"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "5",
+     "unitPrice": "652.53",
+     "amount": "3262.65"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "12",
+     "unitPrice": "670.52",
+     "amount": "8046.24"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "7",
+     "unitPrice": "805.25",
+     "amount": "5636.75"
+    }
+   ]
+  }
+ },
+ {
+  "id": "08",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Larkmoor Primary School team,\n\nThanks for your business. This is invoice R189-007, issued on 2025-06-23 for your order PO-43414.\n\nWhat we did:\n- Delivery: 12 at $734.44 each, $8813.28\n\nThat makes $8813.28 before tax. Tax at 20% is $1762.66, so please pay $10575.94 (USD) by 2025-07-23.\n\nBest wishes,\nAccounts department\nDunwhistle Plumbing & Heating Ltd",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Dunwhistle Plumbing & Heating Ltd",
+   "invoiceNumber": "R189-007",
+   "date": "2025-06-23",
+   "currency": "USD",
+   "subtotal": "8813.28",
+   "tax": "1762.66",
+   "total": "10575.94",
+   "lineItems": [
+    {
+     "description": "Delivery",
+     "quantity": "12",
+     "unitPrice": "734.44",
+     "amount": "8813.28"
+    }
+   ]
+  }
+ },
+ {
+  "id": "09",
+  "layout": "german",
+  "defect": null,
+  "text": "Averstone Bürobedarf GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: 86/3008\nRechnungsdatum: 28.03.2025\nZahlbar bis: 27.04.2025\nKunde: Pellwick Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nA4 paper box | 12 | 399,91 | 4.798,92\nTraining session | 7 | 689,96 | 4.829,72\nInstallation work | 4 | 813,60 | 3.254,40\nSite visit | 12 | 240,35 | 2.884,20\nLogo design | 12 | 609,77 | 7.317,24\nPrinter toner | 11 | 179,98 | 1.979,78\n\nNettobetrag: 25.064,26 €\nMwSt. 19 %: 4.762,21 €\nGesamtbetrag: 29.826,47 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Averstone Bürobedarf GmbH",
+   "invoiceNumber": "86/3008",
+   "date": "2025-03-28",
+   "currency": "EUR",
+   "subtotal": "25064.26",
+   "tax": "4762.21",
+   "total": "29826.47",
+   "lineItems": [
+    {
+     "description": "A4 paper box",
+     "quantity": "12",
+     "unitPrice": "399.91",
+     "amount": "4798.92"
+    },
+    {
+     "description": "Training session",
+     "quantity": "7",
+     "unitPrice": "689.96",
+     "amount": "4829.72"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "4",
+     "unitPrice": "813.60",
+     "amount": "3254.40"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "12",
+     "unitPrice": "240.35",
+     "amount": "2884.20"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "12",
+     "unitPrice": "609.77",
+     "amount": "7317.24"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "11",
+     "unitPrice": "179.98",
+     "amount": "1979.78"
+    }
+   ]
+  }
+ },
+ {
+  "id": "10",
+  "layout": "french",
+  "defect": null,
+  "text": "Mirrowdale Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° 50/3009\nDate de facturation : 26/04/2025\nÉchéance : 26/05/2025\nClient : Thornbury Primary School\n\nSite visit ; 4 x 826,49 € ; 3.305,96 €\nLogo design ; 1 x 162,31 € ; 162,31 €\nOak shelf ; 12 x 397,17 € ; 4.766,04 €\n\nTotal HT : 8.234,31 €\nTVA 20 % : 1.646,86 €\nTotal TTC : 9.881,17 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Mirrowdale Menuiserie SARL",
+   "invoiceNumber": "50/3009",
+   "date": "2025-04-26",
+   "currency": "EUR",
+   "subtotal": "8234.31",
+   "tax": "1646.86",
+   "total": "9881.17",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "4",
+     "unitPrice": "826.49",
+     "amount": "3305.96"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "1",
+     "unitPrice": "162.31",
+     "amount": "162.31"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "12",
+     "unitPrice": "397.17",
+     "amount": "4766.04"
+    }
+   ]
+  }
+ },
+ {
+  "id": "11",
+  "layout": "table",
+  "defect": null,
+  "text": "Kestrelby Web Studio LLC\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: INV-2010\nYour order: PO-58027\nInvoice date: Jun 20, 2025\nPayment due: Jul 20, 2025\nBill to: Quillhaven Primary School\n\nDescription               Qty    Unit price        Amount\nInstallation work           6        449.99      2,699.94\nDiscount                                          -269.99\n\nSubtotal GBP 2,429.95\nVAT (20%) GBP 485.99\nTotal due GBP 2,915.94",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Kestrelby Web Studio LLC",
+   "invoiceNumber": "INV-2010",
+   "date": "2025-06-20",
+   "currency": "GBP",
+   "subtotal": "2429.95",
+   "tax": "485.99",
+   "total": "2915.94",
+   "lineItems": [
+    {
+     "description": "Installation work",
+     "quantity": "6",
+     "unitPrice": "449.99",
+     "amount": "2699.94"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-269.99"
+    }
+   ]
+  }
+ },
+ {
+  "id": "12",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Hollinbrook Catering Co. ***\nNo. INV-2011\nDate 2025-03-25\nOak shelf 4 x £156.70 = £626.80\nTraining session 10 x £148.05 = £1480.50\nDelivery 7 x £246.71 = £1726.97\nInstallation work 7 x £842.51 = £5897.57\nDesk lamp 2 x £138.01 = £276.02\nA4 paper box 4 x £42.23 = £168.92\nNet £10176.78\nTax 20% £2035.36\nTOTAL £12212.14 GBP\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Hollinbrook Catering Co.",
+   "invoiceNumber": "INV-2011",
+   "date": "2025-03-25",
+   "currency": "GBP",
+   "subtotal": "10176.78",
+   "tax": "2035.36",
+   "total": "12212.14",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "4",
+     "unitPrice": "156.70",
+     "amount": "626.80"
+    },
+    {
+     "description": "Training session",
+     "quantity": "10",
+     "unitPrice": "148.05",
+     "amount": "1480.50"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "7",
+     "unitPrice": "246.71",
+     "amount": "1726.97"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "7",
+     "unitPrice": "842.51",
+     "amount": "5897.57"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "2",
+     "unitPrice": "138.01",
+     "amount": "276.02"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "4",
+     "unitPrice": "42.23",
+     "amount": "168.92"
+    }
+   ]
+  }
+ },
+ {
+  "id": "13",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Ostermere Primary School team,\n\nThanks for your business. This is invoice 21/3012, issued on 18/05/2025 for your order PO-59561.\n\nWhat we did:\n- Installation work: 6 at £747.91 each, £4487.46\n- Copper pipe 22mm: 4 at £360.03 each, £1440.12\n- Site visit: 2 at £627.50 each, £1255.00\n- Hosting, 1 month: 12 at £683.97 each, £8207.64\n- Steel bracket: 2 at £776.40 each, £1552.80\n\nThat makes £16943.02 before tax. Tax at 10% is £1694.30, so please pay £18637.32 (GBP) by 17/06/2025.\n\nBest wishes,\nAccounts department\nLarkmoor Office Supplies Ltd",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Larkmoor Office Supplies Ltd",
+   "invoiceNumber": "21/3012",
+   "date": "2025-05-18",
+   "currency": "GBP",
+   "subtotal": "16943.02",
+   "tax": "1694.30",
+   "total": "18637.32",
+   "lineItems": [
+    {
+     "description": "Installation work",
+     "quantity": "6",
+     "unitPrice": "747.91",
+     "amount": "4487.46"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "4",
+     "unitPrice": "360.03",
+     "amount": "1440.12"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "2",
+     "unitPrice": "627.50",
+     "amount": "1255.00"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "12",
+     "unitPrice": "683.97",
+     "amount": "8207.64"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "2",
+     "unitPrice": "776.40",
+     "amount": "1552.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "14",
+  "layout": "german",
+  "defect": null,
+  "text": "Pellwick Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: R776-013\nRechnungsdatum: 26.05.2025\nZahlbar bis: 25.06.2025\nKunde: Fennimarsh Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nDesk lamp | 10 | 351,70 | 3.517,00\nInstallation work | 9 | 500,28 | 4.502,52\nTraining session | 9 | 497,36 | 4.476,24\n\nNettobetrag: 12.495,76 €\nMwSt. 19 %: 2.374,19 €\nGesamtbetrag: 14.869,95 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Pellwick Werkzeugbau GmbH",
+   "invoiceNumber": "R776-013",
+   "date": "2025-05-26",
+   "currency": "EUR",
+   "subtotal": "12495.76",
+   "tax": "2374.19",
+   "total": "14869.95",
+   "lineItems": [
+    {
+     "description": "Desk lamp",
+     "quantity": "10",
+     "unitPrice": "351.70",
+     "amount": "3517.00"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "9",
+     "unitPrice": "500.28",
+     "amount": "4502.52"
+    },
+    {
+     "description": "Training session",
+     "quantity": "9",
+     "unitPrice": "497.36",
+     "amount": "4476.24"
+    }
+   ]
+  }
+ },
+ {
+  "id": "15",
+  "layout": "french",
+  "defect": null,
+  "text": "Thornbury Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° INV-2014\nDate de facturation : 24/07/2025\nÉchéance : 23/08/2025\nClient : Dunwhistle Primary School\n\nOak shelf ; 12 x 262,49 € ; 3.149,88 €\nInstallation work ; 2 x 132,20 € ; 264,40 €\nA4 paper box ; 11 x 696,15 € ; 7.657,65 €\nHosting, 1 month ; 6 x 403,72 € ; 2.422,32 €\nSteel bracket ; 8 x 795,59 € ; 6.364,72 €\nTraining session ; 6 x 313,29 € ; 1.879,74 €\n\nTotal HT : 21.738,71 €\nTVA 20 % : 4.347,74 €\nTotal TTC : 26.086,45 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Thornbury Menuiserie SARL",
+   "invoiceNumber": "INV-2014",
+   "date": "2025-07-24",
+   "currency": "EUR",
+   "subtotal": "21738.71",
+   "tax": "4347.74",
+   "total": "26086.45",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "12",
+     "unitPrice": "262.49",
+     "amount": "3149.88"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "2",
+     "unitPrice": "132.20",
+     "amount": "264.40"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "11",
+     "unitPrice": "696.15",
+     "amount": "7657.65"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "6",
+     "unitPrice": "403.72",
+     "amount": "2422.32"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "8",
+     "unitPrice": "795.59",
+     "amount": "6364.72"
+    },
+    {
+     "description": "Training session",
+     "quantity": "6",
+     "unitPrice": "313.29",
+     "amount": "1879.74"
+    }
+   ]
+  }
+ },
+ {
+  "id": "16",
+  "layout": "table",
+  "defect": null,
+  "text": "QUILLHAVEN PLUMBING & HEATING LTD\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: INV-2015\nYour order: PO-33855\nInvoice date: 14/04/2025\nPayment due: 14/05/2025\nBill to: Averstone Primary School\n\nDescription               Qty    Unit price        Amount\nSteel bracket              12        343.37      4,120.44\nCopper pipe 22mm            3        603.55      1,810.65\nOak shelf                   8         87.17        697.36\nSite visit                  8        664.14      5,313.12\nLogo design                 1        532.85        532.85\n\nSubtotal EUR 12,474.42\nVAT (0%) EUR 0.00\nTotal due EUR 12,474.42",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Quillhaven Plumbing & Heating Ltd",
+   "invoiceNumber": "INV-2015",
+   "date": "2025-04-14",
+   "currency": "EUR",
+   "subtotal": "12474.42",
+   "tax": "0.00",
+   "total": "12474.42",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "12",
+     "unitPrice": "343.37",
+     "amount": "4120.44"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "3",
+     "unitPrice": "603.55",
+     "amount": "1810.65"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "8",
+     "unitPrice": "87.17",
+     "amount": "697.36"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "8",
+     "unitPrice": "664.14",
+     "amount": "5313.12"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "1",
+     "unitPrice": "532.85",
+     "amount": "532.85"
+    }
+   ]
+  }
+ },
+ {
+  "id": "17",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Brackenfold Plumbing & Heating Ltd ***\nNo. INV-2016\nDate Mar 23, 2025\nPrinter toner 10 x €259.11 = €2,591.10\nSite visit 12 x €493.71 = €5,924.52\nCopper pipe 22mm 4 x €2.56 = €10.24\nDesk lamp 4 x €788.46 = €3,153.84\nHosting, 1 month 3 x €106.72 = €320.16\nOak shelf 11 x €719.53 = €7,914.83\nNet €19,914.69\nTax 20% €3,982.94\nTOTAL €23,897.63 EUR\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Brackenfold Plumbing & Heating Ltd",
+   "invoiceNumber": "INV-2016",
+   "date": "2025-03-23",
+   "currency": "EUR",
+   "subtotal": "19914.69",
+   "tax": "3982.94",
+   "total": "23897.63",
+   "lineItems": [
+    {
+     "description": "Printer toner",
+     "quantity": "10",
+     "unitPrice": "259.11",
+     "amount": "2591.10"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "12",
+     "unitPrice": "493.71",
+     "amount": "5924.52"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "4",
+     "unitPrice": "2.56",
+     "amount": "10.24"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "4",
+     "unitPrice": "788.46",
+     "amount": "3153.84"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "3",
+     "unitPrice": "106.72",
+     "amount": "320.16"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "11",
+     "unitPrice": "719.53",
+     "amount": "7914.83"
+    }
+   ]
+  }
+ },
+ {
+  "id": "18",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Kestrelby Primary School team,\n\nThanks for your business. This is invoice INV-2017, issued on 20 March 2025 for your order PO-92578.\n\nWhat we did:\n- Hosting, 1 month: 6 at €723.55 each, €4,341.30\n- Site visit: 12 at €814.39 each, €9,772.68\n- A4 paper box: 2 at €307.81 each, €615.62\n- Logo design: 1 at €764.96 each, €764.96\n- Steel bracket: 12 at €539.67 each, €6,476.04\n- Discount: -€2,197.06\n\nThat makes €19,773.54 before tax. Tax at 20% is €3,954.71, so please pay €23,728.25 (EUR) by 19 April 2025.\n\nBest wishes,\nAccounts department\nOstermere Catering Co.",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Ostermere Catering Co.",
+   "invoiceNumber": "INV-2017",
+   "date": "2025-03-20",
+   "currency": "EUR",
+   "subtotal": "19773.54",
+   "tax": "3954.71",
+   "total": "23728.25",
+   "lineItems": [
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "6",
+     "unitPrice": "723.55",
+     "amount": "4341.30"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "12",
+     "unitPrice": "814.39",
+     "amount": "9772.68"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "2",
+     "unitPrice": "307.81",
+     "amount": "615.62"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "1",
+     "unitPrice": "764.96",
+     "amount": "764.96"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "12",
+     "unitPrice": "539.67",
+     "amount": "6476.04"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-2197.06"
+    }
+   ]
+  }
+ },
+ {
+  "id": "19",
+  "layout": "german",
+  "defect": null,
+  "text": "Fennimarsh Bürobedarf GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: INV-2018\nRechnungsdatum: 24.04.2025\nZahlbar bis: 24.05.2025\nKunde: Hollinbrook Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nOak shelf | 8 | 265,85 | 2.126,80\n\nNettobetrag: 2.126,80 €\nMwSt. 19 %: 404,09 €\nGesamtbetrag: 2.530,89 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Fennimarsh Bürobedarf GmbH",
+   "invoiceNumber": "INV-2018",
+   "date": "2025-04-24",
+   "currency": "EUR",
+   "subtotal": "2126.80",
+   "tax": "404.09",
+   "total": "2530.89",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "8",
+     "unitPrice": "265.85",
+     "amount": "2126.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "20",
+  "layout": "french",
+  "defect": null,
+  "text": "Dunwhistle Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° R720-019\nDate de facturation : 26/01/2025\nÉchéance : 25/02/2025\nClient : Larkmoor Primary School\n\nOak shelf ; 1 x 118,35 € ; 118,35 €\n\nTotal HT : 118,35 €\nTVA 20 % : 23,67 €\nTotal TTC : 142,02 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Dunwhistle Menuiserie SARL",
+   "invoiceNumber": "R720-019",
+   "date": "2025-01-26",
+   "currency": "EUR",
+   "subtotal": "118.35",
+   "tax": "23.67",
+   "total": "142.02",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "1",
+     "unitPrice": "118.35",
+     "amount": "118.35"
+    }
+   ]
+  }
+ },
+ {
+  "id": "21",
+  "layout": "table",
+  "defect": null,
+  "text": "Averstone Office Supplies Ltd\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: R202-020\nYour order: PO-48344\nInvoice date: 21 June 2025\nPayment due: 21 July 2025\nBill to: Pellwick Primary School\n\nDescription               Qty    Unit price        Amount\nDelivery                   11        11,909       130,999\nDesk lamp                  10        25,932       259,320\nSite visit                  3        15,417        46,251\n\nSubtotal JPY 436,570\nVAT (5%) JPY 21,829\nTotal due JPY 458,399",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Averstone Office Supplies Ltd",
+   "invoiceNumber": "R202-020",
+   "date": "2025-06-21",
+   "currency": "JPY",
+   "subtotal": "436570",
+   "tax": "21829",
+   "total": "458399",
+   "lineItems": [
+    {
+     "description": "Delivery",
+     "quantity": "11",
+     "unitPrice": "11909",
+     "amount": "130999"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "10",
+     "unitPrice": "25932",
+     "amount": "259320"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "3",
+     "unitPrice": "15417",
+     "amount": "46251"
+    }
+   ]
+  }
+ },
+ {
+  "id": "22",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Mirrowdale Web Studio LLC ***\nNo. R182-021\nDate 2025-04-14\nSite visit 3 x ¥14274 = ¥42822\nLogo design 7 x ¥68560 = ¥479920\nPrinter toner 9 x ¥76250 = ¥686250\nA4 paper box 3 x ¥10685 = ¥32055\nDesk lamp 2 x ¥39458 = ¥78916\nOak shelf 7 x ¥11771 = ¥82397\nNet ¥1402360\nTax 20% ¥280472\nTOTAL ¥1682832 JPY\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Mirrowdale Web Studio LLC",
+   "invoiceNumber": "R182-021",
+   "date": "2025-04-14",
+   "currency": "JPY",
+   "subtotal": "1402360",
+   "tax": "280472",
+   "total": "1682832",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "3",
+     "unitPrice": "14274",
+     "amount": "42822"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "7",
+     "unitPrice": "68560",
+     "amount": "479920"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "9",
+     "unitPrice": "76250",
+     "amount": "686250"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "3",
+     "unitPrice": "10685",
+     "amount": "32055"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "2",
+     "unitPrice": "39458",
+     "amount": "78916"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "7",
+     "unitPrice": "11771",
+     "amount": "82397"
+    }
+   ]
+  }
+ },
+ {
+  "id": "23",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Quillhaven Primary School team,\n\nThanks for your business. This is invoice R552-022, issued on 2025-01-16 for your order PO-60959.\n\nWhat we did:\n- Installation work: 9 at ¥32,619 each, ¥293,571\n\nThat makes ¥293,571 before tax. Tax at 20% is ¥58,714, so please pay ¥352,285 (JPY) by 2025-02-15.\n\nBest wishes,\nAccounts department\nKestrelby Plumbing & Heating Ltd",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Kestrelby Plumbing & Heating Ltd",
+   "invoiceNumber": "R552-022",
+   "date": "2025-01-16",
+   "currency": "JPY",
+   "subtotal": "293571",
+   "tax": "58714",
+   "total": "352285",
+   "lineItems": [
+    {
+     "description": "Installation work",
+     "quantity": "9",
+     "unitPrice": "32619",
+     "amount": "293571"
+    }
+   ]
+  }
+ },
+ {
+  "id": "24",
+  "layout": "german",
+  "defect": null,
+  "text": "Hollinbrook Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: 83/3023\nRechnungsdatum: 25.01.2025\nZahlbar bis: 24.02.2025\nKunde: Brackenfold Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nLogo design | 4 | 401,01 | 1.604,04\nInstallation work | 11 | 541,12 | 5.952,32\nDelivery | 6 | 35,63 | 213,78\nSite visit | 4 | 339,13 | 1.356,52\nPrinter toner | 10 | 862,19 | 8.621,90\n\nNettobetrag: 17.748,56 €\nMwSt. 19 %: 3.372,23 €\nGesamtbetrag: 21.120,79 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Hollinbrook Werkzeugbau GmbH",
+   "invoiceNumber": "83/3023",
+   "date": "2025-01-25",
+   "currency": "EUR",
+   "subtotal": "17748.56",
+   "tax": "3372.23",
+   "total": "21120.79",
+   "lineItems": [
+    {
+     "description": "Logo design",
+     "quantity": "4",
+     "unitPrice": "401.01",
+     "amount": "1604.04"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "11",
+     "unitPrice": "541.12",
+     "amount": "5952.32"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "6",
+     "unitPrice": "35.63",
+     "amount": "213.78"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "4",
+     "unitPrice": "339.13",
+     "amount": "1356.52"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "10",
+     "unitPrice": "862.19",
+     "amount": "8621.90"
+    }
+   ]
+  }
+ },
+ {
+  "id": "25",
+  "layout": "french",
+  "defect": null,
+  "text": "Larkmoor Services SAS\n7 rue de l'Exemple\n\nFACTURE n° 60/3024\nDate de facturation : 17/03/2025\nÉchéance : 16/04/2025\nClient : Ostermere Primary School\n\nInstallation work ; 10 x 347,34 € ; 3.473,40 €\nDiscount ; -347,34 €\n\nTotal HT : 3.126,06 €\nTVA 20 % : 625,21 €\nTotal TTC : 3.751,27 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Larkmoor Services SAS",
+   "invoiceNumber": "60/3024",
+   "date": "2025-03-17",
+   "currency": "EUR",
+   "subtotal": "3126.06",
+   "tax": "625.21",
+   "total": "3751.27",
+   "lineItems": [
+    {
+     "description": "Installation work",
+     "quantity": "10",
+     "unitPrice": "347.34",
+     "amount": "3473.40"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-347.34"
+    }
+   ]
+  }
+ },
+ {
+  "id": "26",
+  "layout": "table",
+  "defect": null,
+  "text": "PELLWICK CATERING CO.\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: INV-2025\nYour order: PO-62887\nInvoice date: Apr 17, 2025\nPayment due: May 17, 2025\nBill to: Fennimarsh Primary School\n\nDescription               Qty    Unit price        Amount\nTraining session            5        746.57       3732.85\nDesk lamp                   9        673.79       6064.11\nInstallation work           6        132.48        794.88\nA4 paper box                8        155.88       1247.04\n\nSubtotal GBP 11838.88\nVAT (20%) GBP 2367.78\nTotal due GBP 14206.66",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Pellwick Catering Co.",
+   "invoiceNumber": "INV-2025",
+   "date": "2025-04-17",
+   "currency": "GBP",
+   "subtotal": "11838.88",
+   "tax": "2367.78",
+   "total": "14206.66",
+   "lineItems": [
+    {
+     "description": "Training session",
+     "quantity": "5",
+     "unitPrice": "746.57",
+     "amount": "3732.85"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "9",
+     "unitPrice": "673.79",
+     "amount": "6064.11"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "6",
+     "unitPrice": "132.48",
+     "amount": "794.88"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "8",
+     "unitPrice": "155.88",
+     "amount": "1247.04"
+    }
+   ]
+  }
+ },
+ {
+  "id": "27",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Thornbury Plumbing & Heating Ltd ***\nNo. 40/3026\nDate 2025-03-14\nOak shelf 2 x £2.87 = £5.74\nHosting, 1 month 10 x £642.57 = £6,425.70\nSite visit 3 x £229.43 = £688.29\nSteel bracket 12 x £645.26 = £7,743.12\nInstallation work 5 x £619.71 = £3,098.55\nDelivery 4 x £730.15 = £2,920.60\nNet £20,882.00\nTax 20% £4,176.40\nTOTAL £25,058.40 GBP\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Thornbury Plumbing & Heating Ltd",
+   "invoiceNumber": "40/3026",
+   "date": "2025-03-14",
+   "currency": "GBP",
+   "subtotal": "20882.00",
+   "tax": "4176.40",
+   "total": "25058.40",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "2",
+     "unitPrice": "2.87",
+     "amount": "5.74"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "10",
+     "unitPrice": "642.57",
+     "amount": "6425.70"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "3",
+     "unitPrice": "229.43",
+     "amount": "688.29"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "12",
+     "unitPrice": "645.26",
+     "amount": "7743.12"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "5",
+     "unitPrice": "619.71",
+     "amount": "3098.55"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "4",
+     "unitPrice": "730.15",
+     "amount": "2920.60"
+    }
+   ]
+  }
+ },
+ {
+  "id": "28",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Averstone Primary School team,\n\nThanks for your business. This is invoice INV-2027, issued on 22/04/2025 for your order PO-72236.\n\nWhat we did:\n- Desk lamp: 1 at £725.82 each, £725.82\n- Copper pipe 22mm: 9 at £745.62 each, £6,710.58\n- Training session: 6 at £694.64 each, £4,167.84\n\nThat makes £11,604.24 before tax. Tax at 0% is £0.00, so please pay £11,604.24 (GBP) by 22/05/2025.\n\nBest wishes,\nAccounts department\nQuillhaven Plumbing & Heating Ltd",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Quillhaven Plumbing & Heating Ltd",
+   "invoiceNumber": "INV-2027",
+   "date": "2025-04-22",
+   "currency": "GBP",
+   "subtotal": "11604.24",
+   "tax": "0.00",
+   "total": "11604.24",
+   "lineItems": [
+    {
+     "description": "Desk lamp",
+     "quantity": "1",
+     "unitPrice": "725.82",
+     "amount": "725.82"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "9",
+     "unitPrice": "745.62",
+     "amount": "6710.58"
+    },
+    {
+     "description": "Training session",
+     "quantity": "6",
+     "unitPrice": "694.64",
+     "amount": "4167.84"
+    }
+   ]
+  }
+ },
+ {
+  "id": "29",
+  "layout": "german",
+  "defect": null,
+  "text": "Brackenfold Bürobedarf GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: INV-2028\nRechnungsdatum: 15.07.2025\nZahlbar bis: 14.08.2025\nKunde: Mirrowdale Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nPrinter toner | 4 | 160,16 | 640,64\n\nNettobetrag: 640,64 €\nMwSt. 19 %: 121,72 €\nGesamtbetrag: 762,36 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Brackenfold Bürobedarf GmbH",
+   "invoiceNumber": "INV-2028",
+   "date": "2025-07-15",
+   "currency": "EUR",
+   "subtotal": "640.64",
+   "tax": "121.72",
+   "total": "762.36",
+   "lineItems": [
+    {
+     "description": "Printer toner",
+     "quantity": "4",
+     "unitPrice": "160.16",
+     "amount": "640.64"
+    }
+   ]
+  }
+ },
+ {
+  "id": "30",
+  "layout": "french",
+  "defect": null,
+  "text": "Ostermere Services SAS\n7 rue de l'Exemple\n\nFACTURE n° 78/3029\nDate de facturation : 27/04/2025\nÉchéance : 27/05/2025\nClient : Kestrelby Primary School\n\nPrinter toner ; 3 x 291,04 € ; 873,12 €\n\nTotal HT : 873,12 €\nTVA 20 % : 174,62 €\nTotal TTC : 1.047,74 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Ostermere Services SAS",
+   "invoiceNumber": "78/3029",
+   "date": "2025-04-27",
+   "currency": "EUR",
+   "subtotal": "873.12",
+   "tax": "174.62",
+   "total": "1047.74",
+   "lineItems": [
+    {
+     "description": "Printer toner",
+     "quantity": "3",
+     "unitPrice": "291.04",
+     "amount": "873.12"
+    }
+   ]
+  }
+ },
+ {
+  "id": "31",
+  "layout": "table",
+  "defect": null,
+  "text": "Fennimarsh Catering Co.\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: R735-030\nYour order: PO-47854\nInvoice date: 20/06/2025\nPayment due: 20/07/2025\nBill to: Hollinbrook Primary School\n\nDescription               Qty    Unit price        Amount\nHosting, 1 month            7        540.28      3,781.96\nCopper pipe 22mm            7        716.02      5,012.14\nInstallation work           5        296.10      1,480.50\nOak shelf                   4        557.45      2,229.80\n\nSubtotal USD 12,504.40\nVAT (5%) USD 625.22\nTotal due USD 13,129.62",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Fennimarsh Catering Co.",
+   "invoiceNumber": "R735-030",
+   "date": "2025-06-20",
+   "currency": "USD",
+   "subtotal": "12504.40",
+   "tax": "625.22",
+   "total": "13129.62",
+   "lineItems": [
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "7",
+     "unitPrice": "540.28",
+     "amount": "3781.96"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "7",
+     "unitPrice": "716.02",
+     "amount": "5012.14"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "5",
+     "unitPrice": "296.10",
+     "amount": "1480.50"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "4",
+     "unitPrice": "557.45",
+     "amount": "2229.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "32",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Dunwhistle Joinery Ltd ***\nNo. R816-031\nDate Apr 18, 2025\nCopper pipe 22mm 8 x $152.56 = $1220.48\nDelivery 8 x $178.23 = $1425.84\nA4 paper box 6 x $249.16 = $1494.96\nInstallation work 7 x $465.36 = $3257.52\nPrinter toner 12 x $415.64 = $4987.68\nSite visit 8 x $744.94 = $5959.52\nDiscount = -$1834.60\nNet $16511.40\nTax 20% $3302.28\nTOTAL $19813.68 USD\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Dunwhistle Joinery Ltd",
+   "invoiceNumber": "R816-031",
+   "date": "2025-04-18",
+   "currency": "USD",
+   "subtotal": "16511.40",
+   "tax": "3302.28",
+   "total": "19813.68",
+   "lineItems": [
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "8",
+     "unitPrice": "152.56",
+     "amount": "1220.48"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "8",
+     "unitPrice": "178.23",
+     "amount": "1425.84"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "6",
+     "unitPrice": "249.16",
+     "amount": "1494.96"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "7",
+     "unitPrice": "465.36",
+     "amount": "3257.52"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "12",
+     "unitPrice": "415.64",
+     "amount": "4987.68"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "8",
+     "unitPrice": "744.94",
+     "amount": "5959.52"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-1834.60"
+    }
+   ]
+  }
+ },
+ {
+  "id": "33",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Pellwick Primary School team,\n\nThanks for your business. This is invoice 71/3032, issued on 2025-06-23 for your order PO-27955.\n\nWhat we did:\n- Copper pipe 22mm: 8 at $127.85 each, $1,022.80\n- Hosting, 1 month: 11 at $222.81 each, $2,450.91\n- Printer toner: 8 at $420.22 each, $3,361.76\n- Installation work: 3 at $647.62 each, $1,942.86\n- Training session: 4 at $67.20 each, $268.80\n\nThat makes $9,047.13 before tax. Tax at 5% is $452.36, so please pay $9,499.49 (USD) by 2025-07-23.\n\nBest wishes,\nAccounts department\nAverstone Catering Co.",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Averstone Catering Co.",
+   "invoiceNumber": "71/3032",
+   "date": "2025-06-23",
+   "currency": "USD",
+   "subtotal": "9047.13",
+   "tax": "452.36",
+   "total": "9499.49",
+   "lineItems": [
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "8",
+     "unitPrice": "127.85",
+     "amount": "1022.80"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "11",
+     "unitPrice": "222.81",
+     "amount": "2450.91"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "8",
+     "unitPrice": "420.22",
+     "amount": "3361.76"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "3",
+     "unitPrice": "647.62",
+     "amount": "1942.86"
+    },
+    {
+     "description": "Training session",
+     "quantity": "4",
+     "unitPrice": "67.20",
+     "amount": "268.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "34",
+  "layout": "german",
+  "defect": null,
+  "text": "Mirrowdale Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: R231-033\nRechnungsdatum: 27.05.2025\nZahlbar bis: 26.06.2025\nKunde: Thornbury Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nSteel bracket | 12 | 623,12 | 7.477,44\nDelivery | 8 | 876,79 | 7.014,32\n\nNettobetrag: 14.491,76 €\nMwSt. 19 %: 2.753,43 €\nGesamtbetrag: 17.245,19 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Mirrowdale Werkzeugbau GmbH",
+   "invoiceNumber": "R231-033",
+   "date": "2025-05-27",
+   "currency": "EUR",
+   "subtotal": "14491.76",
+   "tax": "2753.43",
+   "total": "17245.19",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "12",
+     "unitPrice": "623.12",
+     "amount": "7477.44"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "8",
+     "unitPrice": "876.79",
+     "amount": "7014.32"
+    }
+   ]
+  }
+ },
+ {
+  "id": "35",
+  "layout": "french",
+  "defect": null,
+  "text": "Kestrelby Services SAS\n7 rue de l'Exemple\n\nFACTURE n° R463-034\nDate de facturation : 15/04/2025\nÉchéance : 15/05/2025\nClient : Quillhaven Primary School\n\nTraining session ; 7 x 55,41 € ; 387,87 €\nDesk lamp ; 7 x 606,60 € ; 4.246,20 €\nPrinter toner ; 12 x 805,39 € ; 9.664,68 €\n\nTotal HT : 14.298,75 €\nTVA 20 % : 2.859,75 €\nTotal TTC : 17.158,50 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Kestrelby Services SAS",
+   "invoiceNumber": "R463-034",
+   "date": "2025-04-15",
+   "currency": "EUR",
+   "subtotal": "14298.75",
+   "tax": "2859.75",
+   "total": "17158.50",
+   "lineItems": [
+    {
+     "description": "Training session",
+     "quantity": "7",
+     "unitPrice": "55.41",
+     "amount": "387.87"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "7",
+     "unitPrice": "606.60",
+     "amount": "4246.20"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "12",
+     "unitPrice": "805.39",
+     "amount": "9664.68"
+    }
+   ]
+  }
+ },
+ {
+  "id": "36",
+  "layout": "table",
+  "defect": null,
+  "text": "HOLLINBROOK CATERING CO.\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: INV-2035\nYour order: PO-92950\nInvoice date: 26/06/2025\nPayment due: 26/07/2025\nBill to: Brackenfold Primary School\n\nDescription               Qty    Unit price        Amount\nPrinter toner               4        496.77      1,987.08\n\nSubtotal GBP 1,987.08\nVAT (5%) GBP 99.35\nTotal due GBP 2,086.43",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Hollinbrook Catering Co.",
+   "invoiceNumber": "INV-2035",
+   "date": "2025-06-26",
+   "currency": "GBP",
+   "subtotal": "1987.08",
+   "tax": "99.35",
+   "total": "2086.43",
+   "lineItems": [
+    {
+     "description": "Printer toner",
+     "quantity": "4",
+     "unitPrice": "496.77",
+     "amount": "1987.08"
+    }
+   ]
+  }
+ },
+ {
+  "id": "37",
+  "layout": "receipt",
+  "defect": null,
+  "text": "*** Larkmoor Web Studio LLC ***\nNo. INV-2036\nDate 20 May 2025\nLogo design 4 x £718.20 = £2872.80\nOak shelf 3 x £505.20 = £1515.60\nNet £4388.40\nTax 20% £877.68\nTOTAL £5266.08 GBP\nThank you!",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Larkmoor Web Studio LLC",
+   "invoiceNumber": "INV-2036",
+   "date": "2025-05-20",
+   "currency": "GBP",
+   "subtotal": "4388.40",
+   "tax": "877.68",
+   "total": "5266.08",
+   "lineItems": [
+    {
+     "description": "Logo design",
+     "quantity": "4",
+     "unitPrice": "718.20",
+     "amount": "2872.80"
+    },
+    {
+     "description": "Oak shelf",
+     "quantity": "3",
+     "unitPrice": "505.20",
+     "amount": "1515.60"
+    }
+   ]
+  }
+ },
+ {
+  "id": "38",
+  "layout": "email",
+  "defect": null,
+  "text": "Hi Fennimarsh Primary School team,\n\nThanks for your business. This is invoice INV-2037, issued on 16/03/2025 for your order PO-74697.\n\nWhat we did:\n- Steel bracket: 8 at £376.83 each, £3,014.64\n- Delivery: 11 at £622.83 each, £6,851.13\n- Copper pipe 22mm: 2 at £419.80 each, £839.60\n\nThat makes £10,705.37 before tax. Tax at 0% is £0.00, so please pay £10,705.37 (GBP) by 15/04/2025.\n\nBest wishes,\nAccounts department\nPellwick Joinery Ltd",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Pellwick Joinery Ltd",
+   "invoiceNumber": "INV-2037",
+   "date": "2025-03-16",
+   "currency": "GBP",
+   "subtotal": "10705.37",
+   "tax": "0.00",
+   "total": "10705.37",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "8",
+     "unitPrice": "376.83",
+     "amount": "3014.64"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "11",
+     "unitPrice": "622.83",
+     "amount": "6851.13"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "2",
+     "unitPrice": "419.80",
+     "amount": "839.60"
+    }
+   ]
+  }
+ },
+ {
+  "id": "39",
+  "layout": "german",
+  "defect": null,
+  "text": "Thornbury Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: 56/3038\nRechnungsdatum: 20.06.2025\nZahlbar bis: 20.07.2025\nKunde: Dunwhistle Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nA4 paper box | 12 | 436,78 | 5.241,36\nPrinter toner | 12 | 611,15 | 7.333,80\nHosting, 1 month | 12 | 750,59 | 9.007,08\nInstallation work | 6 | 322,60 | 1.935,60\nDiscount |  |  | -2.351,78\n\nNettobetrag: 21.166,06 €\nMwSt. 19 %: 4.021,55 €\nGesamtbetrag: 25.187,61 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Thornbury Werkzeugbau GmbH",
+   "invoiceNumber": "56/3038",
+   "date": "2025-06-20",
+   "currency": "EUR",
+   "subtotal": "21166.06",
+   "tax": "4021.55",
+   "total": "25187.61",
+   "lineItems": [
+    {
+     "description": "A4 paper box",
+     "quantity": "12",
+     "unitPrice": "436.78",
+     "amount": "5241.36"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "12",
+     "unitPrice": "611.15",
+     "amount": "7333.80"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "12",
+     "unitPrice": "750.59",
+     "amount": "9007.08"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "6",
+     "unitPrice": "322.60",
+     "amount": "1935.60"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-2351.78"
+    }
+   ]
+  }
+ },
+ {
+  "id": "40",
+  "layout": "french",
+  "defect": null,
+  "text": "Quillhaven Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° R410-039\nDate de facturation : 24/07/2025\nÉchéance : 23/08/2025\nClient : Averstone Primary School\n\nSite visit ; 3 x 332,71 € ; 998,13 €\nCopper pipe 22mm ; 12 x 507,29 € ; 6.087,48 €\nSteel bracket ; 1 x 759,47 € ; 759,47 €\nDelivery ; 1 x 200,90 € ; 200,90 €\nA4 paper box ; 8 x 734,55 € ; 5.876,40 €\n\nTotal HT : 13.922,38 €\nTVA 20 % : 2.784,48 €\nTotal TTC : 16.706,86 €",
+  "expectedStatus": "COMPLETED",
+  "expected": {
+   "supplier": "Quillhaven Menuiserie SARL",
+   "invoiceNumber": "R410-039",
+   "date": "2025-07-24",
+   "currency": "EUR",
+   "subtotal": "13922.38",
+   "tax": "2784.48",
+   "total": "16706.86",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "3",
+     "unitPrice": "332.71",
+     "amount": "998.13"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "12",
+     "unitPrice": "507.29",
+     "amount": "6087.48"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "1",
+     "unitPrice": "759.47",
+     "amount": "759.47"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "1",
+     "unitPrice": "200.90",
+     "amount": "200.90"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "8",
+     "unitPrice": "734.55",
+     "amount": "5876.40"
+    }
+   ]
+  }
+ },
+ {
+  "id": "41",
+  "layout": "table",
+  "defect": "wrong total",
+  "text": "Brackenfold Joinery Ltd\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: 14/3040\nYour order: PO-80661\nInvoice date: 24 February 2025\nPayment due: 26 March 2025\nBill to: Mirrowdale Primary School\n\nDescription               Qty    Unit price        Amount\nA4 paper box                2        609.58      1,219.16\n\nSubtotal EUR 1,219.16\nVAT (5%) EUR 60.96\nTotal due EUR 1,293.12",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Brackenfold Joinery Ltd",
+   "invoiceNumber": "14/3040",
+   "date": "2025-02-24",
+   "currency": "EUR",
+   "subtotal": "1219.16",
+   "tax": "60.96",
+   "total": "1293.12",
+   "lineItems": [
+    {
+     "description": "A4 paper box",
+     "quantity": "2",
+     "unitPrice": "609.58",
+     "amount": "1219.16"
+    }
+   ]
+  }
+ },
+ {
+  "id": "42",
+  "layout": "receipt",
+  "defect": "wrong subtotal",
+  "text": "*** Ostermere Plumbing & Heating Ltd ***\nNo. INV-2041\nDate 22/07/2025\nHosting, 1 month 5 x €251.05 = €1,255.25\nDelivery 1 x €39.92 = €39.92\nSteel bracket 3 x €67.99 = €203.97\nLogo design 11 x €345.99 = €3,805.89\nNet €5,369.03\nTax 5% €265.25\nTOTAL €5,634.28 EUR\nThank you!",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Ostermere Plumbing & Heating Ltd",
+   "invoiceNumber": "INV-2041",
+   "date": "2025-07-22",
+   "currency": "EUR",
+   "subtotal": "5369.03",
+   "tax": "265.25",
+   "total": "5634.28",
+   "lineItems": [
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "5",
+     "unitPrice": "251.05",
+     "amount": "1255.25"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "1",
+     "unitPrice": "39.92",
+     "amount": "39.92"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "3",
+     "unitPrice": "67.99",
+     "amount": "203.97"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "11",
+     "unitPrice": "345.99",
+     "amount": "3805.89"
+    }
+   ]
+  }
+ },
+ {
+  "id": "43",
+  "layout": "email",
+  "defect": "no invoice number",
+  "text": "Hi Hollinbrook Primary School team,\n\nThanks for your business. This is our invoice, issued on May 13, 2025 for your order PO-18437.\n\nWhat we did:\n- Oak shelf: 9 at €249.72 each, €2,247.48\n- Steel bracket: 2 at €767.43 each, €1,534.86\n- Training session: 10 at €679.11 each, €6,791.10\n- Copper pipe 22mm: 11 at €809.29 each, €8,902.19\n- Delivery: 4 at €498.65 each, €1,994.60\n\nThat makes €21,470.23 before tax. Tax at 5% is €1,073.51, so please pay €22,543.74 (EUR) by Jun 12, 2025.\n\nBest wishes,\nAccounts department\nFennimarsh Joinery Ltd",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Fennimarsh Joinery Ltd",
+   "invoiceNumber": null,
+   "date": "2025-05-13",
+   "currency": "EUR",
+   "subtotal": "21470.23",
+   "tax": "1073.51",
+   "total": "22543.74",
+   "lineItems": [
+    {
+     "description": "Oak shelf",
+     "quantity": "9",
+     "unitPrice": "249.72",
+     "amount": "2247.48"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "2",
+     "unitPrice": "767.43",
+     "amount": "1534.86"
+    },
+    {
+     "description": "Training session",
+     "quantity": "10",
+     "unitPrice": "679.11",
+     "amount": "6791.10"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "11",
+     "unitPrice": "809.29",
+     "amount": "8902.19"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "4",
+     "unitPrice": "498.65",
+     "amount": "1994.60"
+    }
+   ]
+  }
+ },
+ {
+  "id": "44",
+  "layout": "german",
+  "defect": "wrong tax",
+  "text": "Dunwhistle Werkzeugbau GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: 33/3043\nRechnungsdatum: 18.07.2025\nZahlbar bis: 17.08.2025\nKunde: Larkmoor Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nCopper pipe 22mm | 2 | 170,68 | 341,36\nDelivery | 6 | 437,91 | 2.627,46\nDesk lamp | 4 | 662,49 | 2.649,96\n\nNettobetrag: 5.618,78 €\nMwSt. 19 %: 1.073,57 €\nGesamtbetrag: 6.686,35 €",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Dunwhistle Werkzeugbau GmbH",
+   "invoiceNumber": "33/3043",
+   "date": "2025-07-18",
+   "currency": "EUR",
+   "subtotal": "5618.78",
+   "tax": "1073.57",
+   "total": "6686.35",
+   "lineItems": [
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "2",
+     "unitPrice": "170.68",
+     "amount": "341.36"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "6",
+     "unitPrice": "437.91",
+     "amount": "2627.46"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "4",
+     "unitPrice": "662.49",
+     "amount": "2649.96"
+    }
+   ]
+  }
+ },
+ {
+  "id": "45",
+  "layout": "french",
+  "defect": "no date",
+  "text": "Averstone Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° 16/3044\nClient : Pellwick Primary School\n\nHosting, 1 month ; 7 x 209,37 € ; 1.465,59 €\nSite visit ; 5 x 85,42 € ; 427,10 €\n\nTotal HT : 1.892,69 €\nTVA 20 % : 378,54 €\nTotal TTC : 2.271,23 €",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Averstone Menuiserie SARL",
+   "invoiceNumber": "16/3044",
+   "date": null,
+   "currency": "EUR",
+   "subtotal": "1892.69",
+   "tax": "378.54",
+   "total": "2271.23",
+   "lineItems": [
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "7",
+     "unitPrice": "209.37",
+     "amount": "1465.59"
+    },
+    {
+     "description": "Site visit",
+     "quantity": "5",
+     "unitPrice": "85.42",
+     "amount": "427.10"
+    }
+   ]
+  }
+ },
+ {
+  "id": "46",
+  "layout": "table",
+  "defect": "wrong total",
+  "text": "MIRROWDALE JOINERY LTD\n14 Example Street, Sampleton\n\nINVOICE\nInvoice number: R731-045\nYour order: PO-15890\nInvoice date: 2025-04-20\nPayment due: 2025-05-20\nBill to: Thornbury Primary School\n\nDescription               Qty    Unit price        Amount\nSite visit                 10         24058        240580\nCopper pipe 22mm            9          2314         20826\nHosting, 1 month            1         50545         50545\nDesk lamp                   7         17668        123676\nDiscount                                           -43563\n\nSubtotal JPY 392064\nVAT (20%) JPY 78413\nTotal due JPY 470683",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Mirrowdale Joinery Ltd",
+   "invoiceNumber": "R731-045",
+   "date": "2025-04-20",
+   "currency": "JPY",
+   "subtotal": "392064",
+   "tax": "78413",
+   "total": "470683",
+   "lineItems": [
+    {
+     "description": "Site visit",
+     "quantity": "10",
+     "unitPrice": "24058",
+     "amount": "240580"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "9",
+     "unitPrice": "2314",
+     "amount": "20826"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "1",
+     "unitPrice": "50545",
+     "amount": "50545"
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": "7",
+     "unitPrice": "17668",
+     "amount": "123676"
+    },
+    {
+     "description": "Discount",
+     "quantity": null,
+     "unitPrice": null,
+     "amount": "-43563"
+    }
+   ]
+  }
+ },
+ {
+  "id": "47",
+  "layout": "receipt",
+  "defect": "wrong subtotal",
+  "text": "*** Kestrelby Office Supplies Ltd ***\nNo. R491-046\nDate Mar 17, 2025\nLogo design 12 x ¥35,162 = ¥421,944\nCopper pipe 22mm 8 x ¥25,618 = ¥204,944\nDelivery 10 x ¥5,386 = ¥53,860\nHosting, 1 month 12 x ¥77,766 = ¥933,192\nInstallation work 7 x ¥18,797 = ¥131,579\nNet ¥1,746,102\nTax 5% ¥87,276\nTOTAL ¥1,833,378 JPY\nThank you!",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Kestrelby Office Supplies Ltd",
+   "invoiceNumber": "R491-046",
+   "date": "2025-03-17",
+   "currency": "JPY",
+   "subtotal": "1746102",
+   "tax": "87276",
+   "total": "1833378",
+   "lineItems": [
+    {
+     "description": "Logo design",
+     "quantity": "12",
+     "unitPrice": "35162",
+     "amount": "421944"
+    },
+    {
+     "description": "Copper pipe 22mm",
+     "quantity": "8",
+     "unitPrice": "25618",
+     "amount": "204944"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "10",
+     "unitPrice": "5386",
+     "amount": "53860"
+    },
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "12",
+     "unitPrice": "77766",
+     "amount": "933192"
+    },
+    {
+     "description": "Installation work",
+     "quantity": "7",
+     "unitPrice": "18797",
+     "amount": "131579"
+    }
+   ]
+  }
+ },
+ {
+  "id": "48",
+  "layout": "email",
+  "defect": "no invoice number",
+  "text": "Hi Brackenfold Primary School team,\n\nThanks for your business. This is our invoice, issued on Jul 22, 2025 for your order PO-47882.\n\nWhat we did:\n- Hosting, 1 month: 12 at ¥63623 each, ¥763476\n- Logo design: 11 at ¥41734 each, ¥459074\n- A4 paper box: 9 at ¥41631 each, ¥374679\n- Printer toner: 2 at ¥29284 each, ¥58568\n\nThat makes ¥1655797 before tax. Tax at 20% is ¥331159, so please pay ¥1986956 (JPY) by Aug 21, 2025.\n\nBest wishes,\nAccounts department\nHollinbrook Catering Co.",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Hollinbrook Catering Co.",
+   "invoiceNumber": null,
+   "date": "2025-07-22",
+   "currency": "JPY",
+   "subtotal": "1655797",
+   "tax": "331159",
+   "total": "1986956",
+   "lineItems": [
+    {
+     "description": "Hosting, 1 month",
+     "quantity": "12",
+     "unitPrice": "63623",
+     "amount": "763476"
+    },
+    {
+     "description": "Logo design",
+     "quantity": "11",
+     "unitPrice": "41734",
+     "amount": "459074"
+    },
+    {
+     "description": "A4 paper box",
+     "quantity": "9",
+     "unitPrice": "41631",
+     "amount": "374679"
+    },
+    {
+     "description": "Printer toner",
+     "quantity": "2",
+     "unitPrice": "29284",
+     "amount": "58568"
+    }
+   ]
+  }
+ },
+ {
+  "id": "49",
+  "layout": "german",
+  "defect": "wrong tax",
+  "text": "Larkmoor Bürobedarf GmbH\nBeispielweg 3, 12345 Musterstadt\n\nRECHNUNG\nRechnungsnummer: INV-2048\nRechnungsdatum: 16.06.2025\nZahlbar bis: 16.07.2025\nKunde: Ostermere Primary School\n\nBeschreibung | Menge | Einzelpreis | Betrag\nTraining session | 4 | 574,76 | 2.299,04\nSteel bracket | 2 | 549,65 | 1.099,30\nDelivery | 10 | 105,58 | 1.055,80\n\nNettobetrag: 4.454,14 €\nMwSt. 19 %: 891,29 €\nGesamtbetrag: 5.300,43 €",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Larkmoor Bürobedarf GmbH",
+   "invoiceNumber": "INV-2048",
+   "date": "2025-06-16",
+   "currency": "EUR",
+   "subtotal": "4454.14",
+   "tax": "891.29",
+   "total": "5300.43",
+   "lineItems": [
+    {
+     "description": "Training session",
+     "quantity": "4",
+     "unitPrice": "574.76",
+     "amount": "2299.04"
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": "2",
+     "unitPrice": "549.65",
+     "amount": "1099.30"
+    },
+    {
+     "description": "Delivery",
+     "quantity": "10",
+     "unitPrice": "105.58",
+     "amount": "1055.80"
+    }
+   ]
+  }
+ },
+ {
+  "id": "50",
+  "layout": "french",
+  "defect": "no date",
+  "text": "Pellwick Menuiserie SARL\n7 rue de l'Exemple\n\nFACTURE n° R645-049\nClient : Fennimarsh Primary School\n\nSteel bracket ; 6 x 439,77 € ; 2.638,62 €\n\nTotal HT : 2.638,62 €\nTVA 20 % : 527,72 €\nTotal TTC : 3.166,34 €",
+  "expectedStatus": "NEEDS_REVIEW",
+  "expected": {
+   "supplier": "Pellwick Menuiserie SARL",
+   "invoiceNumber": "R645-049",
+   "date": null,
+   "currency": "EUR",
+   "subtotal": "2638.62",
+   "tax": "527.72",
+   "total": "3166.34",
+   "lineItems": [
+    {
+     "description": "Steel bracket",
+     "quantity": "6",
+     "unitPrice": "439.77",
+     "amount": "2638.62"
+    }
+   ]
+  }
+ }
+]
