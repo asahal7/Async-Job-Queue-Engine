@@ -34,8 +34,11 @@ public class Job {
     @Column(name = "request_hash", length = 64)
     private String requestHash;
 
-    @Column(name = "error_message")
-    private String errorMessage;
+    @Column(nullable = false)
+    private int attempts;
+
+    @Column(columnDefinition = "TEXT")
+    private String lastError;
 
     @Column(nullable = false)
     private Instant createdAt;
@@ -65,7 +68,8 @@ public class Job {
     public JobStatus getStatus() { return status; }
     public String getIdempotencyKey() { return idempotencyKey; }
     public String getRequestHash() { return requestHash; }
-    public String getErrorMessage() { return errorMessage; }
+    public int getAttempts() { return attempts; }
+    public String getLastError() { return lastError; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

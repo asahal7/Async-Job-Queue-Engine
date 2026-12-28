@@ -8,6 +8,12 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
+    connection-timeout: 5s
+    publisher-confirm-type: simple   # retry messages are confirmed before the original is acknowledged
+    listener:
+      simple:
+        concurrency: ${WORKER_CONCURRENCY:2}
+        prefetch: 1                  # jobs are slow, so never hoard messages another worker could take
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/async_job_queue}
@@ -20,3 +26,7 @@ spring:
       ddl-auto: validate
     open-in-view: false
     show-sql: false
+
+worker:
+  retry:
+    delays: ${WORKER_RETRY_DELAYS:5s,30s,2m}   # one entry per retry, so 4 attempts in total

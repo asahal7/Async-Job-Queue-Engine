@@ -22,6 +22,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import com.abdimaalik.api.exception.IdempotencyKeyReusedException;
 import com.abdimaalik.api.exception.InvalidIdempotencyKeyException;
 import com.abdimaalik.api.exception.JobNotFoundException;
+import com.abdimaalik.api.exception.JobNotRetryableException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 
 /** Turns every error into an RFC 7807 problem+json body with the right status code. */
@@ -43,6 +44,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(IdempotencyKeyReusedException.class)
     ProblemDetail keyReused(IdempotencyKeyReusedException e) {
         return problem(HttpStatus.UNPROCESSABLE_ENTITY, "Idempotency-Key reused", e.getMessage());
+    }
+
+    @ExceptionHandler(JobNotRetryableException.class)
+    ProblemDetail notRetryable(JobNotRetryableException e) {
+        return problem(HttpStatus.CONFLICT, "Job cannot be retried", e.getMessage());
     }
 
     /** Anything unexpected: log it, but do not leak internals to the client. */

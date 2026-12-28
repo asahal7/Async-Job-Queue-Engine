@@ -55,6 +55,13 @@ public class JobController {
         return JobResponse.from(jobService.getJob(jobId));
     }
 
+    /** Re-queues a FAILED job. 409 if the job is in any other state. */
+    @PostMapping("/{jobId}/retry")
+    public ResponseEntity<SubmitJobResponse> retryJob(@PathVariable UUID jobId) {
+        Job job = jobService.retryJob(jobId);
+        return ResponseEntity.accepted().body(new SubmitJobResponse(job.getId(), job.getStatus()));
+    }
+
     private static String validateKey(String key) {
         if (key == null) {
             return null;

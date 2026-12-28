@@ -10,6 +10,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** Read model of a job. All state changes go through JobStore, which uses conditional updates. */
 @Entity
 @Table(name = "jobs")
 public class Job {
@@ -17,24 +18,32 @@ public class Job {
     @Id
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private String type;
 
     @Column(name = "input_text", nullable = false, columnDefinition = "TEXT")
     private String inputText;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
     private JobStatus status;
 
-    private String errorMessage;
+    @Column(nullable = false)
+    private int attempts;
+
+    @Column(nullable = false)
+    private long claimToken;
+
+    @Column(columnDefinition = "TEXT")
+    private String lastError;
 
     @Column(nullable = false)
     private Instant createdAt;
 
+    @Column(nullable = false)
     private Instant updatedAt;
 
-    public Job() {
+    protected Job() {
     }
 
     public Job(UUID id, String type, String inputText, JobStatus status, Instant createdAt) {
@@ -46,43 +55,13 @@ public class Job {
         this.updatedAt = createdAt;
     }
 
-    public UUID getId() {
-        return id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getInputText() {
-        return inputText;
-    }
-
-    public JobStatus getStatus() {
-        return status;
-    }
-
-    public String getErrorMessage() {
-        return errorMessage;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setStatus(JobStatus status) {
-        this.status = status;
-    }
-
-    public void setErrorMessage(String errorMessage) {
-        this.errorMessage = errorMessage;
-    }
-
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    public UUID getId() { return id; }
+    public String getType() { return type; }
+    public String getInputText() { return inputText; }
+    public JobStatus getStatus() { return status; }
+    public int getAttempts() { return attempts; }
+    public long getClaimToken() { return claimToken; }
+    public String getLastError() { return lastError; }
+    public Instant getCreatedAt() { return createdAt; }
+    public Instant getUpdatedAt() { return updatedAt; }
 }

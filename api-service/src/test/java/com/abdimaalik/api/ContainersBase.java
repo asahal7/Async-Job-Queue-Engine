@@ -1,6 +1,7 @@
 package com.abdimaalik.api;
 
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.test.context.TestPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.RabbitMQContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -10,6 +11,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
  * (singleton pattern) and reused by every test class, which keeps memory and run time low.
  */
 @Testcontainers(disabledWithoutDocker = true)
+// Tests call the sweeper directly; a scheduled run in the background would make them flaky.
+@TestPropertySource(properties = "jobs.sweep-interval-ms=86400000")
 public abstract class ContainersBase {
 
     @ServiceConnection

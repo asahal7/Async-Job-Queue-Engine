@@ -16,6 +16,7 @@ import com.abdimaalik.api.domain.Job;
 import com.abdimaalik.api.dto.SubmitJobRequest;
 import com.abdimaalik.api.exception.IdempotencyKeyReusedException;
 import com.abdimaalik.api.exception.JobNotFoundException;
+import com.abdimaalik.api.exception.JobNotRetryableException;
 import com.abdimaalik.api.outbox.OutboxRepository;
 import com.abdimaalik.api.repository.JobRepository;
 
@@ -76,6 +77,17 @@ public class JobService {
 
     public Job getJob(UUID jobId) {
         return jobRepository.findById(jobId).orElseThrow(() -> new JobNotFoundException(jobId));
+    }
+
+    /** Puts a FAILED job back in the queue. Of several concurrent calls, only one succeeds. */
+    public Job retryJob(UUID jobId) {
+        tx.executeWithoutResult(status -> {
+            if (jobRepository.resetFailed(jobId) == 0) {
+                throw new JobNotRetryableException(jobId, getJob(jobId).getStatus());
+            }
+            outbox.add(jobId);
+        });
+        return getJob(jobId);
     }
 
     private static SubmitResult replay(Job existing, String requestHash) {

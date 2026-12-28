@@ -12,12 +12,13 @@ public record JobResponse(
         UUID jobId,
         JobType type,
         JobStatus status,
-        String errorMessage,
+        int attempts,
+        String lastError,
         Instant createdAt,
         Instant updatedAt) {
 
     public static JobResponse from(Job job) {
-        return new JobResponse(job.getId(), job.getType(), job.getStatus(), job.getErrorMessage(),
-                job.getCreatedAt(), job.getUpdatedAt());
+        return new JobResponse(job.getId(), job.getType(), job.getStatus(), job.getAttempts(),
+                job.getLastError(), job.getCreatedAt(), job.getUpdatedAt());
     }
 }

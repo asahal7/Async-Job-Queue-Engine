@@ -37,6 +37,10 @@ spring:
 outbox:
   poll-interval-ms: 200
 
+jobs:
+  stale-after-seconds: 900     # must be longer than the longest retry delay plus one LLM call
+  sweep-interval-ms: 60000
+
 server:
   port: 8080
 
