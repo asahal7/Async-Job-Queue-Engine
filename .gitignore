@@ -1,0 +1,17 @@
+# Secrets (local only; see .env.example)
+.env
+.env.*
+!.env.example
+
+# Build output
+target/
+
+# Local tooling / editors
+.claude/
+.github/java-upgrade/
+.idea/
+*.iml
+.DS_Store
+
+# Evaluation scratch output
+evaluation/out/

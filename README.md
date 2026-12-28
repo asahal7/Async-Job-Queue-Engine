@@ -74,7 +74,8 @@ State is persisted in PostgreSQL, ensuring durability across service restarts.
 ```
 git clone https://github.com/asahal7/Async-Job-Queue-Engine.git
 cd Async-Job-Queue-Engine
-docker-compose -f infrastructure/docker/docker-compose.yml up --build
+cp .env.example .env   # then set the passwords (and GEMINI_API_KEY)
+docker compose up --build
 ```
 
 All services and infrastructure spin up via Docker Compose. No manual database or broker setup required.
@@ -138,9 +139,7 @@ mvn test -Dtest=JobQueueConcurrencyTest
 ```
 ├── api-service/                    # Job submission and REST API
 ├── worker-service/                 # Job processing and queue listeners
-└── infrastructure/
-    └── docker/
-        └── docker-compose.yml      # Full local orchestration
+└── docker-compose.yml              # Full local orchestration
 ```
 
 ---

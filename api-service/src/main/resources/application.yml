@@ -2,21 +2,32 @@ spring:
   application:
     name: api-service
 
+  # Credentials have no defaults on purpose: they must come from the environment (see .env.example).
   rabbitmq:
-    host: rabbitmq
-    port: 5672
-    username: guest
-    password: guest
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
 
   datasource:
-    url: jdbc:postgresql://postgres:5432/async_job_queue
-    username: postgres
-    password: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/async_job_queue}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
+  # The API service owns the schema: Flyway migrates it, Hibernate only checks the entities match.
+  flyway:
+    enabled: true
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
 
 server:
   port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

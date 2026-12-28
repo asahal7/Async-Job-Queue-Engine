@@ -2,18 +2,21 @@ spring:
   application:
     name: worker-service
 
+  # Credentials have no defaults on purpose: they must come from the environment (see .env.example).
   rabbitmq:
-    host: rabbitmq
-    port: 5672
-    username: guest
-    password: guest
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
 
   datasource:
-    url: jdbc:postgresql://postgres:5432/async_job_queue
-    username: postgres
-    password: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/async_job_queue}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
+  # The schema is owned and migrated by api-service (Flyway); the worker only validates against it.
   jpa:
     hibernate:
-      ddl-auto: none
-    show-sql: true
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false

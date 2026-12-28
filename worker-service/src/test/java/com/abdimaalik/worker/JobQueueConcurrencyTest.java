@@ -54,9 +54,9 @@ import com.abdimaalik.worker.service.JobProcessingService;
 // is closed by @DirtiesContext before the containers are stopped, avoiding reconnect noise on shutdown.
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest(properties = {
-        // In production api-service owns the schema (ddl-auto=update); create it here for the worker.
-        "spring.jpa.hibernate.ddl-auto=create",
-        "spring.jpa.show-sql=false"
+        // api-service owns the schema; apply its Flyway migrations so Hibernate validates against the real thing.
+        "spring.flyway.enabled=true",
+        "spring.flyway.locations=filesystem:../api-service/src/main/resources/db/migration"
 })
 @DirtiesContext
 class JobQueueConcurrencyTest {
