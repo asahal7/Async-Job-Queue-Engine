@@ -1,6 +1,6 @@
 package com.abdimaalik.worker.repository;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -30,5 +30,5 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
                AND (j.status = com.abdimaalik.worker.domain.JobStatus.PENDING
                     OR (:takeOver = true AND j.status = com.abdimaalik.worker.domain.JobStatus.PROCESSING))
             """)
-    int claim(@Param("id") UUID id, @Param("takeOver") boolean takeOver, @Param("now") LocalDateTime now);
+    int claim(@Param("id") UUID id, @Param("takeOver") boolean takeOver, @Param("now") Instant now);
 }

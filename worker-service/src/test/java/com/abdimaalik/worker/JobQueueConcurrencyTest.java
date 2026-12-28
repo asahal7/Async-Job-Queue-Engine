@@ -3,7 +3,7 @@ package com.abdimaalik.worker;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
@@ -241,7 +241,7 @@ class JobQueueConcurrencyTest {
     @Test
     void redeliveredMessageTakesOverJobStuckInProcessing() {
         UUID id = UUID.randomUUID();
-        jobRepository.save(new Job(id, "takeover-test", "payload", JobStatus.PROCESSING, LocalDateTime.now()));
+        jobRepository.save(new Job(id, "takeover-test", "payload", JobStatus.PROCESSING, Instant.now()));
         JobMessage message = message(id, "takeover-test", "payload");
 
         jobProcessingService.process(message, false);
@@ -262,7 +262,7 @@ class JobQueueConcurrencyTest {
 
     /** Mirrors api-service JobService.submitJob (persist PENDING first, then publish), then re-publishes. */
     private void submit(UUID id, String payload) {
-        jobRepository.save(new Job(id, LOAD_TEST_TYPE, payload, JobStatus.PENDING, LocalDateTime.now()));
+        jobRepository.save(new Job(id, LOAD_TEST_TYPE, payload, JobStatus.PENDING, Instant.now()));
 
         JobMessage message = message(id, LOAD_TEST_TYPE, payload);
         for (int copy = 0; copy < COPIES_PER_JOB; copy++) {

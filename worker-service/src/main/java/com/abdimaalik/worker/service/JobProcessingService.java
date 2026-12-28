@@ -1,6 +1,6 @@
 package com.abdimaalik.worker.service;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -37,7 +37,7 @@ public class JobProcessingService {
 
         System.out.println("Looking up job: " + jobId);
 
-        boolean claimed = jobRepository.claim(jobId, redelivered, LocalDateTime.now()) == 1;
+        boolean claimed = jobRepository.claim(jobId, redelivered, Instant.now()) == 1;
 
         Job job = jobRepository.findById(jobId)
                 .orElseThrow(() -> new RuntimeException("Job not found: " + jobId));
@@ -54,14 +54,14 @@ public class JobProcessingService {
 
             job.setStatus(JobStatus.COMPLETED);
             job.setErrorMessage(null);
-            job.setUpdatedAt(LocalDateTime.now());
+            job.setUpdatedAt(Instant.now());
             jobRepository.save(job);
             System.out.println("Marked COMPLETED: " + jobId);
 
         } catch (Exception e) {
             job.setStatus(JobStatus.FAILED);
             job.setErrorMessage(e.getMessage());
-            job.setUpdatedAt(LocalDateTime.now());
+            job.setUpdatedAt(Instant.now());
             jobRepository.save(job);
             System.out.println("Marked FAILED: " + jobId + " | reason: " + e.getMessage());
         }

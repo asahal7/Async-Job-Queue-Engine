@@ -1,6 +1,6 @@
 package com.abdimaalik.api.domain;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
@@ -17,77 +17,55 @@ public class Job {
     @Id
     private UUID id;
 
-    @Column(nullable = false)
-    private String type;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 50)
+    private JobType type;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String payload;
+    @Column(name = "input_text", nullable = false, columnDefinition = "TEXT")
+    private String inputText;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
     private JobStatus status;
 
-    @Column(nullable = false)
-    private LocalDateTime createdAt;
+    @Column(name = "idempotency_key")
+    private String idempotencyKey;
 
-    private LocalDateTime updatedAt;
+    @Column(name = "request_hash", length = 64)
+    private String requestHash;
 
+    @Column(name = "error_message")
     private String errorMessage;
+
+    @Column(nullable = false)
+    private Instant createdAt;
+
+    @Column(nullable = false)
+    private Instant updatedAt;
 
     protected Job() {
     }
 
-    public Job(UUID id, String type, String payload, JobStatus status, LocalDateTime createdAt) {
-        this.id = id;
-        this.type = type;
-        this.payload = payload;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.updatedAt = createdAt;
+    public static Job newPending(JobType type, String inputText, String idempotencyKey, String requestHash) {
+        Job job = new Job();
+        job.id = UUID.randomUUID();
+        job.type = type;
+        job.inputText = inputText;
+        job.status = JobStatus.PENDING;
+        job.idempotencyKey = idempotencyKey;
+        job.requestHash = requestHash;
+        job.createdAt = Instant.now();
+        job.updatedAt = job.createdAt;
+        return job;
     }
 
-    public void markProcessing() {
-        this.status = JobStatus.PROCESSING;
-        this.updatedAt = LocalDateTime.now();
-    }
-
-    public void markCompleted() {
-        this.status = JobStatus.COMPLETED;
-        this.updatedAt = LocalDateTime.now();
-        this.errorMessage = null;
-    }
-
-    public void markFailed(String errorMessage) {
-        this.status = JobStatus.FAILED;
-        this.updatedAt = LocalDateTime.now();
-        this.errorMessage = errorMessage;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getPayload() {
-        return payload;
-    }
-
-    public JobStatus getStatus() {
-        return status;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public String getErrorMessage() {
-        return errorMessage;
-    }
+    public UUID getId() { return id; }
+    public JobType getType() { return type; }
+    public String getInputText() { return inputText; }
+    public JobStatus getStatus() { return status; }
+    public String getIdempotencyKey() { return idempotencyKey; }
+    public String getRequestHash() { return requestHash; }
+    public String getErrorMessage() { return errorMessage; }
+    public Instant getCreatedAt() { return createdAt; }
+    public Instant getUpdatedAt() { return updatedAt; }
 }

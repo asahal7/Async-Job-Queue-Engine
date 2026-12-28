@@ -1,6 +1,6 @@
 package com.abdimaalik.worker.domain;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
@@ -20,8 +20,8 @@ public class Job {
     @Column(nullable = false)
     private String type;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String payload;
+    @Column(name = "input_text", nullable = false, columnDefinition = "TEXT")
+    private String inputText;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -30,17 +30,17 @@ public class Job {
     private String errorMessage;
 
     @Column(nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     public Job() {
     }
 
-    public Job(UUID id, String type, String payload, JobStatus status, LocalDateTime createdAt) {
+    public Job(UUID id, String type, String inputText, JobStatus status, Instant createdAt) {
         this.id = id;
         this.type = type;
-        this.payload = payload;
+        this.inputText = inputText;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = createdAt;
@@ -54,8 +54,8 @@ public class Job {
         return type;
     }
 
-    public String getPayload() {
-        return payload;
+    public String getInputText() {
+        return inputText;
     }
 
     public JobStatus getStatus() {
@@ -66,11 +66,11 @@ public class Job {
         return errorMessage;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
@@ -82,7 +82,7 @@ public class Job {
         this.errorMessage = errorMessage;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 }

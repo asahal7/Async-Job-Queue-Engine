@@ -1,26 +1,22 @@
 package com.abdimaalik.api.dto;
 
-public class SubmitJobRequest {
+import com.abdimaalik.api.domain.JobType;
 
-    private String type;
-    private String payload;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
-    public SubmitJobRequest() {
-    }
+public record SubmitJobRequest(
 
-    public String getType() {
-        return type;
-    }
+        @NotNull(message = "is required")
+        JobType type,
 
-    public String getPayload() {
-        return payload;
-    }
+        @NotBlank(message = "must not be empty")
+        @Size(max = SubmitJobRequest.MAX_TEXT_CHARS, message = "must be at most {max} characters")
+        // PostgreSQL text cannot store NUL characters, so reject them here instead of failing with a 500.
+        @Pattern(regexp = "[^\\u0000]*", message = "must not contain NUL characters")
+        String text) {
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public void setPayload(String payload) {
-        this.payload = payload;
-    }
+    public static final int MAX_TEXT_CHARS = 20_000;
 }

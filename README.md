@@ -92,8 +92,8 @@ All services and infrastructure spin up via Docker Compose. No manual database o
 **POST `/jobs` request body:**
 ```json
 {
-  "type": "your-job-type",
-  "payload": "your-job-payload"
+  "type": "INVOICE_EXTRACTION",
+  "text": "raw invoice text"
 }
 ```
 

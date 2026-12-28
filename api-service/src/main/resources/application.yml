@@ -23,6 +23,11 @@ spring:
     open-in-view: false
     show-sql: false
 
+  # Strict JSON input: "type": 0 must not silently mean the first enum value (see also JacksonConfig).
+  jackson:
+    deserialization:
+      fail-on-numbers-for-enums: true
+
 server:
   port: 8080
 
